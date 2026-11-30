@@ -42,7 +42,16 @@ npm run schema-explorer:build
 open docs/schema-explorer/index.html
 ```
 
-The nav links to it, so `mkdocs build --strict` fails until it has been built.
+The docs pages show it with a `<schema-explorer/>` tag, the way the API spec pages use `<swagger-ui/>`. `hooks/schema_explorer.py` replaces each tag with the built explorer in a frame, and an "Open full screen" link:
+
+```text
+<schema-explorer version="beta-3"/>                          a whole version
+<schema-explorer version="beta-3" schema="f-hazardous"/>     one schema or fragment
+```
+
+`schema` is a top-level schema's file name (`create-movement-request`) or a fragment's with `f-` in front, as in the explorer's own `#` links. `height` and `side="open|closed"` (the explorer's own nav) are optional; see the hook for the defaults. Each version has a page in `docs/schemas/`, in the nav under **Schema explorer**; a new `beta-N` needs a page and a nav entry like the others.
+
+A tag naming a version or schema that isn't in the built explorer is a warning, so `mkdocs build --strict` fails until the explorer has been built.
 
 `docs-bootstrap.yml` initialises `gh-pages` once, for a new repo.
 
