@@ -411,6 +411,19 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
   const side = document.getElementById('side')
   const main = document.getElementById('main')
   const narrow = window.matchMedia('(max-width: 860px)').matches
+
+  // Embedded in a docs page (the MkDocs hook in hooks/schema_explorer.py):
+  // ?embed. The docs site's nav picks the version, so the version switcher is
+  // hidden; ?embed&side=closed starts with the explorer's own nav closed. The
+  // page is told where the explorer is, for its "Open full screen" link.
+  const params = new URLSearchParams(location.search)
+  const embedded = params.has('embed') && window.parent !== window
+  const tellParent = () => {
+    if (!embedded) return
+    const full = new URL(location.href)
+    full.search = ''
+    try { window.parent.postMessage({ type: 'schema-explorer:location', href: full.href }, location.origin === 'null' ? '*' : location.origin) } catch {}
+  }
   const SVGNS = 'http://www.w3.org/2000/svg'
 
   const store = {
@@ -1223,7 +1236,7 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
     sideTab.title = open ? 'Hide navigation' : 'Show navigation'
     if (remember) store.set('side-open', open ? '1' : '0')
   }
-  setSideOpen(store.get('side-open') !== '0', { remember: false })
+  setSideOpen(embedded && params.get('side') === 'closed' ? false : store.get('side-open') !== '0', { remember: false })
   sideTab.addEventListener('click', () => setSideOpen(shell.classList.contains('side-closed')))
 
   sideResize.addEventListener('pointerdown', (e) => {
@@ -1329,7 +1342,7 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
     const sorted = [...M.fragments].sort((a, b) => endpointCount(b) - endpointCount(a) || b.occurrences.length - a.occurrences.length || a.id.localeCompare(b.id))
     put(side,
       h('div', { class: 'brand' }, h('b', {}, 'Schema Explorer'), h('span', {}, `JSON Schemas · ${M.api.version || ''}`),
-        M.versions && M.versions.length > 1 && h('nav', { class: 'versions', 'aria-label': 'Schema version' }, M.versions.map((v) =>
+        !embedded && M.versions && M.versions.length > 1 && h('nav', { class: 'versions', 'aria-label': 'Schema version' }, M.versions.map((v) =>
           // Carry the current view across, e.g. #createMovement; a view the other version lacks falls back to its overview.
           h('a', { href: v.href, 'aria-current': v.current ? 'page' : null, onclick: (e) => { if (v.current) { e.preventDefault(); return } e.currentTarget.href = v.href + location.hash } }, v.version)))),
       siteSearch,
@@ -2260,6 +2273,7 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
     // A saved view is applied once; from here the live diagram is the truth.
     delete state.canvas
     try { history.replaceState(entryOf(state), '', hashFor(state)) } catch {}
+    tellParent()
   }
 
   const fromHash = () => {
