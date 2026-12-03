@@ -21,7 +21,7 @@ Ability to map identifiers and events to new or existing entities in your system
 
 ## Beta-2: Create end-to-end waste movement
 
-**Earliest testable service - Oct/Nov 2026**
+**Earliest testable service - Nov 2026**
 
 All POST endpoints amended to include full validation and conditionality against individual data items.
 
@@ -36,7 +36,7 @@ Ability to map data points to the DWT schema and design for curated scenarios an
 
 ## Beta-3: Update, retrieve and reject
 
-**Earliest usable service - Nov/Dec 2026**
+**Earliest usable service - Jan 2027**
 
 All `PUT` and `GET` endpoints made available.
 

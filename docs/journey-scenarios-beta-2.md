@@ -6,6 +6,10 @@ The Digital Waste Tracking API will enable a variety of journey scenarios which 
 
 [A reminder of our original DWT API integration guidance](software-provider-integration-guidance.md)
 
+## Feedback
+If you’re having an issue, or have a suggestion – we want to hear from you. Email us at xxxxxx
+
+
 <br>
 
 ## B1A - Single non-hazardous movement
