@@ -43,7 +43,7 @@ legacy/try-it.js
 
 `.github/workflows/schema-explorer.yml` builds it. `docs-preview.yml` and `docs-release.yml` call it, and put it in the version they deploy under `schema-explorer/`, e.g. `/preview/schema-explorer/`. CI builds the beta versions from the schemas committed at the ref it deploys, the snapshot the deploy bundles the API spec pages from, and clones the backend's `main` for the rest; a build is reused from the cache until the schemas, the backend commit or the code here changes. A new `beta-N` folder, or a new route in a version's `openapi.json`, is picked up with no changes here.
 
-The docs site shows it in its pages with a `<schema-explorer/>` tag (`hooks/schema_explorer.py`, described in the repo's README), which loads a version's page in a frame with `?embed`. Embedded, the page hides its version switcher (the docs nav picks the version), starts with its own nav closed with `&side=closed`, and posts its location to the docs page (`schema-explorer:location`) for the "Open full screen" link.
+The docs site shows it in its pages with a `<schema-explorer/>` tag (`hooks/schema_explorer.py`, described in the repo's README), which loads a version's page in a frame with `?embed`. Embedded, the page hides its version switcher (the docs nav picks the version), starts with its own nav closed with `&side=closed`, and posts its location to the docs page (`schema-explorer:location`) for the "Open in a new tab" link.
 
 When a backend change makes the tests fail, update the code here to match.
 
