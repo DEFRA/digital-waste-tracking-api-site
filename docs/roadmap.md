@@ -42,20 +42,20 @@ All `PUT` and `GET` endpoints made available.
 
 Ability to design amendment and retrieval processes in your system.
 
-1. Report a waste movement - UPDATE
-2. Report a collection using Movement ID - UPDATE
-3. Report a delivery (incl. array of Movement IDs) - REPORT A REJECTION
-4. Report a receipt using Delivery ID - UPDATE - REPORT A REJECTION
+1. Report a waste movement
+2. Report a collection using Movement ID
+3. Report a delivery (inc array of Movement IDs)
+4. Report a receipt using Delivery ID
 
 <br>
 
 ## Beta-4: Final iterations
 
-**Production-ready API - Jan 2027**
+**Production-ready API - Apr 2027**
 
 Any final iterations and feedback that could not be deployed previously.
 
-1. Report a waste movement - UPDATE
-2. Report a collection using Movement ID - UPDATE
-3. Report a delivery (incl. array of Movement IDs) - REPORT A REJECTION
-4. Report a receipt using Delivery ID - UPDATE - REPORT A REJECTION
+1. Report a waste movement
+2. Report a collection using Movement ID
+3. Report a delivery (incl. array of Movement IDs)
+4. Report a receipt using Delivery ID
