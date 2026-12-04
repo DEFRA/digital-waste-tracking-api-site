@@ -855,9 +855,29 @@
 
 <h1 id="schema-explorer-beta-1">Schema explorer — beta-1</h1>
 <p>Every request and response schema of the beta-1 API, as a diagram. Select <strong>Try it</strong> on a schema to check a payload against it.</p>
-<div class="schema-explorer-embed"><iframe src="../../schema-explorer/beta-1/index.html?embed" title="Schema explorer: beta-1" style="display:block;width:100%;height:max(640px, calc(100vh - 12rem));border:1px solid var(--md-default-fg-color--lightest);border-radius:4px" loading="lazy"></iframe><p style="margin:.4em 0 0;text-align:right;font-size:.7rem"><a class="schema-explorer-open" href="../../schema-explorer/beta-1/index.html" target="_blank" rel="noopener">Open full screen</a></p></div>
+<div class="schema-explorer-embed"><button type="button" class="schema-explorer-fullscreen md-button" hidden>Full screen</button><iframe src="../../schema-explorer/beta-1/index.html?embed" title="Schema explorer: beta-1" style="display:block;width:100%;height:max(640px, calc(100vh - 12rem));border:1px solid var(--md-default-fg-color--lightest);border-radius:4px" loading="lazy"></iframe><p style="margin:.4em 0 0;text-align:right;font-size:.7rem"><a class="schema-explorer-open" href="../../schema-explorer/beta-1/index.html" target="_blank" rel="noopener">Open in a new tab</a></p></div>
+
+<style>
+.schema-explorer-embed { display: flex; flex-direction: column; }
+.md-typeset .schema-explorer-fullscreen { align-self: flex-end; margin: 0 0 .4rem; padding: .3em 1em; font-size: .7rem; cursor: pointer; }
+.md-typeset .schema-explorer-fullscreen[hidden] { display: none; }
+.schema-explorer-embed:fullscreen { padding: .4rem; background: var(--md-default-bg-color); }
+.schema-explorer-embed:fullscreen iframe { flex: 1; min-height: 0; height: auto !important; }
+.schema-explorer-embed:fullscreen p { display: none; }
+</style>
 
 <script>
+for (const button of document.querySelectorAll('.schema-explorer-fullscreen')) {
+  const embed = button.parentElement
+  button.hidden = !document.fullscreenEnabled
+  button.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen()
+    else embed.requestFullscreen()
+  })
+  embed.addEventListener('fullscreenchange', () => {
+    button.textContent = document.fullscreenElement === embed ? 'Exit full screen' : 'Full screen'
+  })
+}
 addEventListener('message', (e) => {
   if (!e.data || e.data.type !== 'schema-explorer:location') return
   for (const frame of document.querySelectorAll('.schema-explorer-embed iframe')) {
