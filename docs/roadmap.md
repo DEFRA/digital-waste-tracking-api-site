@@ -14,7 +14,7 @@ Ability to map identifiers and events to new or existing entities in your system
 
 1. Acknowledge waste movement
 2. Acknowledge collection using Movement ID
-3. Acknowledge delivery (incl. array of Movement IDs)
+3. Acknowledge delivery (inc array of Movement IDs)
 4. Acknowledge receipt using Delivery ID
 
 <br>
@@ -29,7 +29,7 @@ Ability to map data points to the DWT schema and design for curated scenarios an
 
 1. Report a waste movement
 2. Report a collection using Movement ID
-3. Report a delivery (incl. array of Movement IDs)
+3. Report a delivery (inc array of Movement IDs)
 4. Report a receipt using Delivery ID
 
 <br>
@@ -57,5 +57,5 @@ Any final iterations and feedback that could not be deployed previously.
 
 1. Report a waste movement
 2. Report a collection using Movement ID
-3. Report a delivery (incl. array of Movement IDs)
+3. Report a delivery (inc array of Movement IDs)
 4. Report a receipt using Delivery ID
