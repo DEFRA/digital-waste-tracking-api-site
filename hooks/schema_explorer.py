@@ -3,10 +3,10 @@
     <schema-explorer version="beta-3"/>
     <schema-explorer version="beta-3" schema="f-hazardous" height="600px"/>
 
-It's replaced with the schema explorer in an iframe, and an "Open full screen"
-link under it. The explorer itself is built separately, into
-docs/schema-explorer/ (`npm run schema-explorer:build`, or the Schema Explorer
-workflow on CI); this only puts it in pages.
+It's replaced with the schema explorer in an iframe, a "Full screen" button
+above it and an "Open in a new tab" link under it. The explorer itself is built
+separately, into docs/schema-explorer/ (`npm run schema-explorer:build`, or the
+Schema Explorer workflow on CI); this only puts it in pages.
 
 Attributes:
   version  the explorer version's folder: beta-1, beta-2, beta-3, … or legacy
@@ -114,21 +114,46 @@ def _embed(attrs, page, config):
     # One block of raw HTML, with no blank lines, so Markdown leaves it alone.
     return (
         '\n\n<div class="schema-explorer-embed">'
+        '<button type="button" class="schema-explorer-fullscreen md-button" hidden>'
+        "Full screen</button>"
         f'<iframe src="{html.escape(href + query + hash_)}" '
         f'title="{html.escape(title)}" style="{html.escape(style)}" '
         'loading="lazy"></iframe>'
         '<p style="margin:.4em 0 0;text-align:right;font-size:.7rem">'
         f'<a class="schema-explorer-open" href="{html.escape(href + hash_)}" '
-        'target="_blank" rel="noopener">Open full screen</a></p></div>\n\n'
+        'target="_blank" rel="noopener">Open in a new tab</a></p></div>\n\n'
     )
 
 
-# Keeps each "Open full screen" link on whatever its explorer is showing: the
-# explorer posts its location (see "Embedded in a docs page" in
+# The "Full screen" button fills the screen with the explorer and the button,
+# which then exits. It stays hidden where the browser can't (iPhones).
+#
+# Also keeps each "Open in a new tab" link on whatever its explorer is showing:
+# the explorer posts its location (see "Embedded in a docs page" in
 # scripts/schema-explorer/template.html).
-FOLLOW = """
+PAGE_CODE = """
+
+<style>
+.schema-explorer-embed { display: flex; flex-direction: column; }
+.md-typeset .schema-explorer-fullscreen { align-self: flex-end; margin: 0 0 .4rem; padding: .3em 1em; font-size: .7rem; cursor: pointer; }
+.md-typeset .schema-explorer-fullscreen[hidden] { display: none; }
+.schema-explorer-embed:fullscreen { padding: .4rem; background: var(--md-default-bg-color); }
+.schema-explorer-embed:fullscreen iframe { flex: 1; min-height: 0; height: auto !important; }
+.schema-explorer-embed:fullscreen p { display: none; }
+</style>
 
 <script>
+for (const button of document.querySelectorAll('.schema-explorer-fullscreen')) {
+  const embed = button.parentElement
+  button.hidden = !document.fullscreenEnabled
+  button.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen()
+    else embed.requestFullscreen()
+  })
+  embed.addEventListener('fullscreenchange', () => {
+    button.textContent = document.fullscreenElement === embed ? 'Exit full screen' : 'Full screen'
+  })
+}
 addEventListener('message', (e) => {
   if (!e.data || e.data.type !== 'schema-explorer:location') return
   for (const frame of document.querySelectorAll('.schema-explorer-embed iframe')) {
@@ -147,4 +172,4 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
         lambda match: _embed(dict(ATTR.findall(match.group(1))), page, config),
         markdown,
     )
-    return markdown + FOLLOW
+    return markdown + PAGE_CODE

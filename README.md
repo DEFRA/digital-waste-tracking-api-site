@@ -42,7 +42,7 @@ npm run schema-explorer:build
 open docs/schema-explorer/index.html
 ```
 
-The docs pages show it with a `<schema-explorer/>` tag, the way the API spec pages use `<swagger-ui/>`. `hooks/schema_explorer.py` replaces each tag with the built explorer in a frame, and an "Open full screen" link:
+The docs pages show it with a `<schema-explorer/>` tag, the way the API spec pages use `<swagger-ui/>`. `hooks/schema_explorer.py` replaces each tag with the built explorer in a frame, with a "Full screen" button and an "Open in a new tab" link:
 
 ```text
 <schema-explorer version="beta-3"/>                          a whole version

@@ -415,7 +415,7 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
   // Embedded in a docs page (the MkDocs hook in hooks/schema_explorer.py):
   // ?embed. The docs site's nav picks the version, so the version switcher is
   // hidden; ?embed&side=closed starts with the explorer's own nav closed. The
-  // page is told where the explorer is, for its "Open full screen" link.
+  // page is told where the explorer is, for its "Open in a new tab" link.
   const params = new URLSearchParams(location.search)
   const embedded = params.has('embed') && window.parent !== window
   const tellParent = () => {
