@@ -6,7 +6,7 @@ To support this service, the DWT team is developing an API which will integrate 
 
 This hub includes all the current documentation relating to the API development project for software providers. It will be updated on a regular basis as the service develops.
 
-**Note:** _Development of the DWT API is currently live and liable to change at any time. If we're already in touch with you as part of our private beta trial, we’ll let you know when updates occur. Or you can check back here for the latest information._
+**Note:** _The Beta DWT API is still in development and may change at any time. If we're already in touch with you as part of our private beta trial, we’ll let you know when updates occur. Or you can check back here for the latest information._
 
 <br>
 
@@ -28,7 +28,7 @@ The first 'development milestone' of the service was Beta-1, completed in Sep/Oc
 
 ## Policy
 
-Government policy on Digital Waste Tracking service is evolving as the digital solution develops. [See the latest policy information](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service).
+Government policy on the Digital Waste Tracking service is evolving as the digital solution develops. [See the latest policy information](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service).
 
 <br>
 
@@ -36,7 +36,7 @@ Government policy on Digital Waste Tracking service is evolving as the digital s
 
 Email us at [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk)
 
-Give us your organisation name, waste tracking software name, number of UK-based waste tracking software customers, a contact name, and email. We’ll get back to you ASAP.
+Give us your organisation name, waste tracking software name, number of UK-based waste tracking software customers, a contact name, and email. We’ll get back to you as soon as we can.
 
 [More about registering interest in the DWT API](https://defra.github.io/waste-tracking-service/production/api-register-as-a-software-provider/).
 
@@ -46,7 +46,8 @@ Give us your organisation name, waste tracking software name, number of UK-based
 
 - [Development roadmap](roadmap.md): where we’re going, and when we plan to get there.
 - [Software provider integration guidance](software-provider-integration-guidance.md): what you’ll need to get set up on our test system.
-- [API specification (beta-2)](api/openapi-beta-2.md): the latest journey scenarios available to test.
+- [Journey scenarios (beta-2)](journey-scenarios-beta-2.md): the journeys available to test.
+- [API specification (beta-2)](api/openapi-beta-2.md): the endpoints, request fields and responses.
 - [Problem types](problems/index.md): the errors the API returns, and how to handle them.
 
 <br>

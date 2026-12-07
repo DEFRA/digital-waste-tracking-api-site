@@ -57,7 +57,7 @@ The API is organised around four stages:
 
 ## 3. API reference
 
-You can see the current API spec at: [Digital Waste Tracking OpenAPI specification](api/openapi-beta-1.md).
+You can see the current API spec at: [Digital Waste Tracking OpenAPI specification](api/openapi-beta-2.md).
 
 The spec will update with each milestone in the development process – expect some shapes to shift before go-live.
 
@@ -96,3 +96,4 @@ Many Movement IDs can be linked to a single Delivery ID at delivery; a Delivery 
 | **POST** | `/movements/{movementId}/collection` |
 | **POST** | `/deliveries`                        |
 | **POST** | `/deliveries/{deliveryId}/receipt`   |
+| **POST** | `/receipts`                          |

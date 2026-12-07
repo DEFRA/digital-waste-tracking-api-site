@@ -47,7 +47,7 @@ A receiving site can accept waste that arrives without a Delivery ID. Record the
 
 ## B2A - Hazardous movement
 
-A movement is hazardous if any of its waste items has a hazardous European Waste Catalogue (EWC) code when you create it with `POST /movements`. It stays hazardous for all 4 events.
+A movement is hazardous if any of its waste items declares hazardous properties (`classification.hazardous.isPresent` is `true`) when you create it with `POST /movements`. The European Waste Catalogue (EWC) codes do not decide this. The movement stays hazardous for all 4 events.
 
 When you record the delivery, `POST /deliveries` still returns a Delivery ID, however this is the same code as the initial Movement ID. Use it to record the receipt in the usual way.
 
