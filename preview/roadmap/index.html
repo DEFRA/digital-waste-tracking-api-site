@@ -471,8 +471,6 @@
       
         
       
-        
-      
     
     
     
@@ -515,34 +513,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/openapi-beta-3/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    beta-3
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -623,8 +593,6 @@
       
         
       
-        
-      
     
     
     
@@ -667,34 +635,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../schemas/beta-3/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    beta-3
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -854,6 +794,35 @@
 <h1 id="digital-waste-tracking-api-roadmap">Digital Waste Tracking API - Roadmap</h1>
 <p><strong>Current status:</strong> The first 'development milestone' of the service was Beta-1, completed in Sep/Oct 2026. This rollout tested basic API interactions in a sandbox environment to ensure proof of concept and identify potential issues.</p>
 <p>The team is currently focused on <strong>Beta-2</strong>, with key input from software providers across a range of journey scenarios to further develop and refine the service.</p>
+<h2 id="phase-2-timeline">Phase 2 timeline</h2>
+<p>Phase 2 of the Digital Waste Tracking service covers waste carriers, brokers and dealers. The API releases below are the steps towards these dates. GOV.UK has the <a href="https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service">official Phase 2 timeline</a>.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>From autumn 2026</td>
+<td>Private beta, UAT environment</td>
+</tr>
+<tr>
+<td>From January 2027</td>
+<td>Private beta, production environment (by invitation)</td>
+</tr>
+<tr>
+<td>From spring 2027</td>
+<td>Public beta, open to all</td>
+</tr>
+<tr>
+<td>From October 2027</td>
+<td>Use of the service is mandatory</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
 <h2 id="beta-1-contract-api-test">Beta-1: Contract API test</h2>
 <p><strong>Earliest integrated service - Sep/Oct 2026</strong></p>
 <p>All POST endpoints made available, with only validation against the payload structure, no individual data item validation.</p>
@@ -861,7 +830,7 @@
 <ol>
 <li>Acknowledge waste movement</li>
 <li>Acknowledge collection using Movement ID</li>
-<li>Acknowledge delivery (inc array of Movement IDs)</li>
+<li>Acknowledge delivery (including an array of Movement IDs)</li>
 <li>Acknowledge receipt using Delivery ID</li>
 </ol>
 <p><br></p>
@@ -872,29 +841,30 @@
 <ol>
 <li>Report a waste movement</li>
 <li>Report a collection using Movement ID</li>
-<li>Report a delivery (inc array of Movement IDs)</li>
+<li>Report a delivery (including an array of Movement IDs)</li>
 <li>Report a receipt using Delivery ID</li>
 </ol>
 <p><br></p>
-<h2 id="beta-3-update-retrieve-and-reject">Beta-3: Update, retrieve and reject</h2>
+<h2 id="beta-3-retrieve-update-and-cancel">Beta-3: Retrieve, update and cancel</h2>
 <p><strong>Earliest usable service - Jan 2027</strong></p>
-<p>All <code>PUT</code> and <code>GET</code> endpoints made available.</p>
-<p>Ability to design amendment and retrieval processes in your system.</p>
+<p><code>GET</code>, <code>PUT</code> and <code>DELETE</code> endpoints added for movements, collections and receipts.</p>
+<p>Ability to design retrieval, amendment and cancellation processes in your system.</p>
 <ol>
-<li>Report a waste movement</li>
-<li>Report a collection using Movement ID</li>
-<li>Report a delivery (inc array of Movement IDs)</li>
-<li>Report a receipt using Delivery ID</li>
+<li>Retrieve, update or cancel a waste movement</li>
+<li>Retrieve, update or cancel a collection</li>
+<li>Retrieve, update or cancel a receipt</li>
+<li>Retrieve a delivery’s details at receipt, as the receiving site</li>
 </ol>
 <p><br></p>
-<h2 id="beta-4-final-iterations">Beta-4: Final iterations</h2>
-<p><strong>Production-ready API - Apr 2027</strong></p>
-<p>Any final iterations and feedback that could not be deployed previously.</p>
+<h2 id="beta-4-exceptions">Beta-4: Exceptions</h2>
+<p><strong>Future release - not yet planned in detail</strong></p>
+<p>Ability to design processes for handovers and for waste that does not go as planned.</p>
 <ol>
-<li>Report a waste movement</li>
-<li>Report a collection using Movement ID</li>
-<li>Report a delivery (inc array of Movement IDs)</li>
-<li>Report a receipt using Delivery ID</li>
+<li>Report a handover between carriers</li>
+<li>Retrieve, update or cancel a delivery</li>
+<li>Reject waste</li>
+<li>Reclassify waste</li>
+<li>View what other parties have recorded</li>
 </ol>
 
 

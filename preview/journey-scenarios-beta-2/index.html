@@ -14,7 +14,7 @@
         <link rel="prev" href="../software-provider-integration-guidance/">
       
       
-        <link rel="next" href="../api/openapi-beta-3/">
+        <link rel="next" href="../api/openapi-beta-2/">
       
       
         
@@ -471,8 +471,6 @@
       
         
       
-        
-      
     
     
     
@@ -515,34 +513,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/openapi-beta-3/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    beta-3
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -623,8 +593,6 @@
       
         
       
-        
-      
     
     
     
@@ -667,34 +635,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../schemas/beta-3/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    beta-3
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -879,7 +819,7 @@
 <p>A receiving site can accept waste that arrives without a Delivery ID. Record the receipt with <code>POST /receipts</code>, and explain why there’s no Delivery ID in <code>reasonForNoDeliveryId</code>. This returns a new Delivery ID for the receipt.</p>
 <p><img alt="Received without delivery ID" src="../images/dwt-scenario-04-received-without-delivery-id.png" /></p>
 <h2 id="b2a-hazardous-movement">B2A - Hazardous movement</h2>
-<p>A movement is hazardous if any of its waste items has a hazardous European Waste Catalogue (EWC) code when you create it with <code>POST /movements</code>. It stays hazardous for all 4 events.</p>
+<p>A movement is hazardous if any of its waste items declares hazardous properties (<code>classification.hazardous.isPresent</code> is <code>true</code>) when you create it with <code>POST /movements</code>. The European Waste Catalogue (EWC) codes do not decide this. The movement stays hazardous for all 4 events.</p>
 <p>When you record the delivery, <code>POST /deliveries</code> still returns a Delivery ID, however this is the same code as the initial Movement ID. Use it to record the receipt in the usual way.</p>
 <p><img alt="Hazardous movement" src="../images/dwt-scenario-05-hazardous-movement.png" /></p>
 <h2 id="b2b-hazardous-and-non-hazardous-movements-delivered-together">B2B - Hazardous and non-hazardous movements delivered together</h2>
