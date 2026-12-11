@@ -1,75 +1,75 @@
-# Digital Waste Tracking API - Roadmap
+# Development roadmap
 
-**Current status:** The first 'development milestone' of the service was Beta-1, completed in Sep/Oct 2026. This rollout tested basic API interactions in a sandbox environment to ensure proof of concept and identify potential issues.
+This roadmap explains how the Phase 2 Digital Waste Tracking API is being developed during Private Beta and what software providers can prepare for ahead of Public Beta.
 
-The team is currently focused on **Beta-2**, with key input from software providers across a range of journey scenarios to further develop and refine the service.
+## Where we are now
 
-## Phase 2 timeline
+We are in Private Beta. Our current development focus is **Beta-2**, which supports end-to-end waste movement reporting with validation of individual data items and conditional requirements.
 
-Phase 2 of the Digital Waste Tracking service covers waste carriers, brokers and dealers. The API releases below are the steps towards these dates. GOV.UK has the [official Phase 2 timeline](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service).
+If you are participating in Private Beta, use the [Beta-2 API specification](api/openapi-beta-2.md) and [journey scenarios](journey-scenarios-beta-2.md) to assess how the API supports your existing software and customers' workflows. If you are new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
 
-| When              | What happens                                         |
-| ----------------- | ---------------------------------------------------- |
-| From autumn 2026  | Private beta, UAT environment                        |
-| From January 2027 | Private beta, production environment (by invitation) |
-| From spring 2027  | Public beta, open to all                             |
-| From October 2027 | Use of the service is mandatory                      |
+The API is still in development. A published specification does not necessarily mean that a release is available in UAT. Confirm access and release availability with the DWT team before testing.
 
-<br>
+## Phase 2 programme timeline
 
-## Beta-1: Contract API test
+Phase 2 covers waste carriers, brokers and dealers. The API development milestones below support the transition through Private Beta to Public Beta.
 
-**Earliest integrated service - Sep/Oct 2026**
+| When | Programme milestone |
+| --- | --- |
+| From autumn 2026 | Private Beta in the UAT environment |
+| From January 2027 | Private Beta in production (by invitation) |
+| From spring 2027 | Public Beta, open to all |
+| From October 2027 | Mandatory use of the service |
 
-All POST endpoints made available, with only validation against the payload structure, no individual data item validation.
+See the [official Phase 2 timeline on GOV.UK](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service) for the latest policy information. As Phase 2 moves into Public Beta, guidance will become part of the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/).
 
-Ability to map identifiers and events to new or existing entities in your system.
+## API development milestones
 
-1. Acknowledge waste movement
-2. Acknowledge collection using Movement ID
-3. Acknowledge delivery (including an array of Movement IDs)
-4. Acknowledge receipt using Delivery ID
+These milestones describe how the API is evolving. Planned dates and capabilities may change during Private Beta.
 
-<br>
+### Beta-1: Contract API test
 
-## Beta-2: Create end-to-end waste movement
+**Completed: September to October 2026**
 
-**Earliest testable service - Nov 2026**
+Beta-1 introduced all POST endpoints for acknowledging waste movements, collections, deliveries and receipts. Validation was limited to the structure of the payload, rather than individual data items.
 
-All POST endpoints amended to include full validation and conditionality against individual data items.
+This milestone allowed software providers to assess how Movement IDs, Delivery IDs and events map to new or existing entities in their systems. See the [Beta-1 API specification](api/openapi-beta-1.md) for the earlier contract.
 
-Ability to map data points to the DWT schema and design for curated scenarios and validation messages.
+### Beta-2: Create end-to-end waste movement
 
-1. Report a waste movement
-2. Report a collection using Movement ID
-3. Report a delivery (including an array of Movement IDs)
-4. Report a receipt using Delivery ID
+**Current development focus — milestone: November 2026**
 
-<br>
+Beta-2 extends the POST endpoints to validate individual data items and conditional requirements across the waste movement lifecycle.
 
-## Beta-3: Retrieve, update and cancel
+| Capability | Identifier used |
+| --- | --- |
+| Report a waste movement | |
+| Report a collection | Movement ID |
+| Report a delivery | Array of Movement IDs |
+| Report a receipt | Delivery ID |
 
-**Earliest usable service - Jan 2027**
+Use this milestone to assess whether your software captures the required data, how that data maps to the DWT schema, and how your software handles validation messages and relevant business scenarios.
 
-`GET`, `PUT` and `DELETE` endpoints added for movements, collections and receipts.
+See the [Beta-2 API specification](api/openapi-beta-2.md), [schema explorer](schemas/beta-2.md) and [journey scenarios](journey-scenarios-beta-2.md).
 
-Ability to design retrieval, amendment and cancellation processes in your system.
+### Beta-3: Retrieve, update and cancel
 
-1. Retrieve, update or cancel a waste movement
-2. Retrieve, update or cancel a collection
-3. Retrieve, update or cancel a receipt
-4. Retrieve a delivery’s details at receipt, as the receiving site
+**Planned: January 2027**
 
-<br>
+Beta-3 is planned to introduce GET, PUT and DELETE endpoints for movements, collections and receipts. Receiving sites will also be able to retrieve delivery details at receipt.
 
-## Beta-4: Exceptions
+Consider how your software currently retrieves, amends and cancels waste records, and how these processes could work with the planned API capabilities.
 
-**Future release - not yet planned in detail**
+### Beta-4: Exceptions
 
-Ability to design processes for handovers and for waste that does not go as planned.
+**Future release — not yet planned in detail**
 
-1. Report a handover between carriers
-2. Retrieve, update or cancel a delivery
-3. Reject waste
-4. Reclassify waste
-5. View what other parties have recorded
+Beta-4 is intended to support handovers between carriers and situations where waste does not move as planned. Planned capabilities include retrieving, updating or cancelling deliveries, rejecting or reclassifying waste, and viewing what other parties have recorded.
+
+These capabilities are not confirmed as available for testing. Consider which exceptions occur in your customers' operations and share relevant examples with the DWT team.
+
+## Preparing for upcoming releases
+
+During Private Beta, focus on validating your customers' real business workflows as well as the API contract. Use the [integration guidance](software-provider-integration-guidance.md) to assess your data and integration requirements.
+
+If you identify missing data, unsupported scenarios or changes that may affect your integration, share your feedback at [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk).

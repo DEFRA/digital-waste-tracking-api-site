@@ -11,7 +11,7 @@ theme:
     - announce.dismiss
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigation.indexes
+    #- navigation.indexes
     - content.code.copy
     - search.suggest
     - search.share
@@ -30,17 +30,20 @@ theme:
 nav:
   - Digital Waste Tracking:
       - About: index.md
+      - Participate in Private Beta: participate-in-private-beta.md
       - Development roadmap: roadmap.md
       - Integration guidance: software-provider-integration-guidance.md
       - Journey scenarios (beta-2): journey-scenarios-beta-2.md
-      - API spec:
-          - beta-2: api/openapi-beta-2.md
-          - beta-1: api/openapi-beta-1.md
-      - Schema explorer:
-          - beta-2: schemas/beta-2.md
-          - beta-1: schemas/beta-1.md
-          - ReceiptOfWaste: schemas/receipt-of-waste.md
-      - Problem types: problems/index.md
+      - API reference:
+          - Overview: api-reference.md
+          - API specifications:
+              - beta-2: api/openapi-beta-2.md
+              - beta-1: api/openapi-beta-1.md
+          - Schema explorer:
+              - beta-2: schemas/beta-2.md
+              - beta-1: schemas/beta-1.md
+              - Receipt of Waste: schemas/receipt-of-waste.md
+          - Problem types: problems/index.md
 edit_uri: edit/main/docs/
 # beta-3 is not published yet. To publish it, remove this list, add its pages to
 # nav and take it out of UNPUBLISHED in scripts/schema-explorer/build.js.
