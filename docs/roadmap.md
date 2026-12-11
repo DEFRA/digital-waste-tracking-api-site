@@ -19,12 +19,12 @@ The API is still in development. A published specification does not necessarily 
 
 Phase 2 covers waste carriers, brokers and dealers. The API development milestones below support the transition through Private Beta to Public Beta.
 
-| When | Programme milestone |
-| --- | --- |
-| From autumn 2026 | Private Beta in the UAT environment |
+| When              | Programme milestone                        |
+| ----------------- | ------------------------------------------ |
+| From autumn 2026  | Private Beta in the UAT environment        |
 | From January 2027 | Private Beta in production (by invitation) |
-| From spring 2027 | Public Beta, open to all |
-| From October 2027 | Mandatory use of the service |
+| From spring 2027  | Public Beta, open to all                   |
+| From October 2027 | Mandatory use of the service               |
 
 See the [official Phase 2 timeline on GOV.UK](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service) for the latest policy information. As Phase 2 moves into Public Beta, guidance will become part of the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/).
 
@@ -46,12 +46,12 @@ This milestone allowed software providers to assess how Movement IDs, Delivery I
 
 Beta-2 extends the POST endpoints to validate individual data items and conditional requirements across the waste movement lifecycle.
 
-| Capability | Identifier used |
-| --- | --- |
-| Report a waste movement | |
-| Report a collection | Movement ID |
-| Report a delivery | Array of Movement IDs |
-| Report a receipt | Delivery ID |
+| Capability              | Identifier used       |
+| ----------------------- | --------------------- |
+| Report a waste movement |                       |
+| Report a collection     | Movement ID           |
+| Report a delivery       | Array of Movement IDs |
+| Report a receipt        | Delivery ID           |
 
 Use this milestone to assess whether your software captures the required data, how that data maps to the DWT schema, and how your software handles validation messages and relevant business scenarios.
 
