@@ -1,6 +1,6 @@
 # Digital Waste Tracking API — public documentation site
 
-Public documentation for Software Providers integrating with the Digital Waste Tracking API, published at <https://defra.github.io/digital-waste-tracking-api-site/>.
+Public documentation for software providers integrating with the Digital Waste Tracking API. The current preview is published at <https://defra.github.io/digital-waste-tracking-api-site/preview/>.
 
 It holds the integration guidance, the OpenAPI specifications for each beta version, and the problem-type pages that the API's error responses link to. Internal design and planning material lives in the internal `DEFRA/digital-waste-tracking-api-docs` repo.
 
@@ -32,6 +32,19 @@ Versions are managed with [mike](https://github.com/jimporter/mike) on the `gh-p
 - **test** / **production**: deployed manually with the _Deploy Release Docs_ workflow (`docs-release.yml`)
 
 Each deploy also builds the schema explorer (`schema-explorer.yml`) and publishes it in that version, e.g. `/preview/schema-explorer/`. Its beta versions are built from the schemas committed in `docs/event-model/schemas/` at the ref being deployed, the same snapshot as the API spec pages, so a schema change in the backend reaches both with `npm run schemas:sync`. The legacy page comes from a clone of the backend's `main` (or `backend_ref`). A build is reused from the cache until the schemas, the backend commit or the explorer's code changes. If the explorer fails to build, its job goes red and the version keeps the explorer it already has.
+
+## Search indexing and URLs
+
+MkDocs generates `sitemap.xml` from the pages included in each build. The `mike` plugin adjusts canonical and sitemap URLs to the deployed version path (`/preview/`, `/test/` or `/production/`). Beta-3 pages remain excluded by `exclude_docs` until they are published.
+
+The preview is deployed from `main`; this repository does not deploy feature branches. The repository does not establish whether `/preview/` or `/test/` should be indexed, so confirm that policy before adding `noindex` directives or changing canonical URLs. A `robots.txt` in this project would be served below the repository path and would not control crawling for the `defra.github.io` host root.
+
+When Phase 2 guidance moves into the main Digital Waste Tracking Developer Guide:
+
+- Agree the destination URLs and indexing policy with the documentation owners before changing canonical URLs.
+- Publish the replacement pages, update the sitemap and add permanent redirects from old documentation URLs where the hosting setup supports them.
+- Keep the `/preview/problems/` pages available or coordinate any URI change with the API services that return those problem-type links. Verify the error links after the move.
+- After redirects and canonicals are live, update the submitted sitemap in Search Console and retire old version pages only when their URLs are no longer needed.
 
 ## Schema explorer
 
