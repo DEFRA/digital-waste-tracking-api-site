@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API – Software provider integration guidance
+description: Guidance for software providers mapping their systems to the Phase 2 API, preparing integrations and testing waste movement workflows in UAT.
+---
+
 # Integration guidance
 
 This guide helps software providers assess how Phase 2 of Digital Waste Tracking (DWT) fits with their existing software and customers’ waste management processes. Use it during Private Beta to understand the API, prepare your software and test relevant business workflows ahead of Public Beta.

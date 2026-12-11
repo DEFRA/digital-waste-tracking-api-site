@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API error – Unsupported Media Type
+description: Learn which content type to send when submitting requests to the Digital Waste Tracking API.
+---
+
 # Unsupported Media Type
 
 |  |  |

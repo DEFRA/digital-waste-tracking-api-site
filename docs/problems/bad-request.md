@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API error – Bad Request
+description: Understand the API Bad Request problem type, validation errors and steps to correct an invalid waste movement request.
+---
+
 # Bad Request
 
 |  |  |

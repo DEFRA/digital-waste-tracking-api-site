@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API – Problem types
+description: Find Phase 2 API error types, RFC 9457 response details and guidance for handling waste movement validation failures.
+---
+
 # Problem types
 
 When a request to a `beta` endpoint of the Digital Waste Tracking API fails, the response body is an [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) object with the content type `application/problem+json`.

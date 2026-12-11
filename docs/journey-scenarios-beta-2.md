@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API – Beta-2 journey scenarios
+description: Use Beta-2 scenarios to test waste creation, collection, delivery and receipt journeys with the Digital Waste Tracking API.
+---
+
 # Journey scenarios – Beta-2
 
 Use these scenarios to assess how the Digital Waste Tracking (DWT) API supports your customers’ waste management processes during Private Beta.

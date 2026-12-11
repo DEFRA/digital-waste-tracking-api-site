@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking Phase 2 – API reference
+description: Compare Beta-1 and Beta-2 specifications, schema explorers and error guidance for the Digital Waste Tracking Phase 2 API.
+---
+
 # API reference
 
 Use this reference to develop and test your Phase 2 integration during Private Beta. The API specification describes the endpoints, requests and responses. The schema explorer helps you understand the data requirements and check example payloads against the schemas. Problem types explain how to handle API errors.

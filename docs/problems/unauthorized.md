@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API error – Unauthorized
+description: Understand Unauthorized responses from the Digital Waste Tracking API and check the credentials and access configured for your client.
+---
+
 # Unauthorized
 
 |  |  |

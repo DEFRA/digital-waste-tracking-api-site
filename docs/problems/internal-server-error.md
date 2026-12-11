@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API error – Internal Server Error
+description: Learn what an Internal Server Error response means and what to include when reporting a Digital Waste Tracking API failure.
+---
+
 # Internal Server Error
 
 |  |  |

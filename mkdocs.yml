@@ -1,10 +1,20 @@
-site_name: Digital Waste Tracking API
+site_name: Digital Waste Tracking Phase 2 API
+site_description: Documentation for software providers integrating with and testing the Digital Waste Tracking Phase 2 API during Private Beta.
+site_author: Department for Environment, Food & Rural Affairs (Defra)
 site_url: https://defra.github.io/digital-waste-tracking-api-site/
 repo_url: https://github.com/DEFRA/digital-waste-tracking-api-site
 remote_branch: gh-pages
+not_in_nav: |
+  /problems/bad-request.md
+  /problems/internal-server-error.md
+  /problems/not-found.md
+  /problems/request-entity-too-large.md
+  /problems/unauthorized.md
+  /problems/unsupported-media-type.md
 theme:
   name: material
   custom_dir: tech_docs_template
+  language: en
   logo: logos/defra.png
   favicon: favicons/defra.ico
   features:
@@ -57,6 +67,7 @@ hooks:
 plugins:
   - material/search
   - swagger-ui-tag
+  - mike
   #- git-revision-date-localized
 #      type: custom
 #     custom_format: "%d %B %Y"

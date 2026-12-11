@@ -1,3 +1,8 @@
+---
+title: Participate in Digital Waste Tracking Private Beta
+description: Learn how software providers can register interest, access Phase 2 UAT and test the Digital Waste Tracking API during Private Beta.
+---
+
 # Participate in Private Beta
 
 Private Beta gives software providers an opportunity to test Phase 2 of Digital Waste Tracking against their software and customers’ business processes, and help shape the service before Public Beta.
