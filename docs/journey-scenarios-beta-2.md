@@ -7,7 +7,7 @@ description: Use Beta-2 scenarios to test waste creation, collection, delivery a
 
 Use these scenarios to assess how the Digital Waste Tracking (DWT) API supports your customers’ waste management processes during Private Beta.
 
-Beta-2 builds on the journeys introduced in Beta-1 and supports recording a waste movement from start to finish, with input validation on every request. Check the [development roadmap](roadmap.md) for the current development status and confirm which release you can access in UAT before testing.
+Beta-2 builds on the journeys introduced in Beta-1 and supports recording a waste movement from start to finish, with input validation on every request. For the current development status and to confirm which release you can access in UAT before testing, check the [development roadmap](roadmap.md).
 
 ## Choose a scenario to test
 
@@ -25,7 +25,9 @@ Start with the journeys that reflect your customers’ operations. The scenario 
 
 ## Before testing
 
-Use the [integration guidance](software-provider-integration-guidance.md) to understand the waste movement lifecycle, identifiers and business rules. Compare the information your software captures with the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
+To understand the waste movement lifecycle, identifiers and business rules, use the [integration guidance](software-provider-integration-guidance.md). 
+
+Compare the information your software captures with the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
 
 For each relevant journey, use representative test data to assess whether the required information is available at each event, whether your software can manage the returned identifiers and whether the workflow reflects your customers’ operations. Review validation errors using the [problem types](problems/index.md).
 

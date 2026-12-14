@@ -5,21 +5,23 @@ description: Find Phase 2 API guidance for software providers, including Private
 
 # Digital Waste Tracking API – Phase 2
 
-This website is for software providers interested in or taking part in Phase 2 of Digital Waste Tracking (DWT). It will help you keep up to date with API development, test your integration during Private Beta and prepare for Public Beta.
+This website is for software providers interested in or taking part in **Phase 2 of Digital Waste Tracking (DWT)**. It will help you keep up to date with API development, test your integration during Private Beta and prepare for Public Beta.
 
 ## Where we are now
 
-We are in Private Beta, working with software providers to develop and test the API in a user acceptance testing (UAT) environment.
+We're in Private Beta, working with software providers to develop and test the API in a user acceptance testing (UAT) environment.
 
 Our current development focus is **Beta-2**, which introduces end-to-end waste movement recording with data validation. The API is still in development and may change during Private Beta.
 
-See the [development roadmap](roadmap.md) for current capabilities and planned releases.
+For current capabilities and planned releases, see the [development roadmap](roadmap.md).
 
 ## Taking part in Private Beta
 
-If you are already participating, use the [integration guidance](software-provider-integration-guidance.md) and [journey scenarios](journey-scenarios-beta-2.md) to assess how the API supports your software and your customers’ business processes. You can also explore the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
+If you're already participating, you can assess how the API supports your software and your customers’ business processes by using the [integration guidance](software-provider-integration-guidance.md) and [journey scenarios](journey-scenarios-beta-2.md). 
 
-If you are new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
+You can also explore the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
+
+If you're new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
 
 ## About Phase 2
 
@@ -27,19 +29,21 @@ Digital Waste Tracking is a UK cross-government programme to improve how waste m
 
 Phase 2 extends responsibility for waste tracking to carriers, brokers and dealers. The API is being developed to support four events in the waste movement lifecycle: creation, collection, delivery and receipt.
 
-![DWT events](images/dwt-movement-delivery-events.png){ width="600" }
+![DWT events](images/dwt-movement-delivery-events.png){width="600"}
 
 ## Existing Receipt of Waste service (Phase 1)
 
 Phase 1 covers receivers of waste and is already in production. Use of the service is mandatory for receiving sites from October 2026 in England and Wales, and from January 2027 in Scotland and Northern Ireland.
 
-For guidance on integrating with the existing service, visit the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/). For information about reporting waste receipts, see [Report receipt of waste on GOV.UK](https://www.gov.uk/guidance/report-receipt-of-waste).
+For guidance on integrating with the existing service, go to the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/). 
+
+For information about reporting waste receipts, see [Report receipt of waste on GOV.UK](https://www.gov.uk/guidance/report-receipt-of-waste).
 
 ## Preparing for Public Beta
 
 Public Beta is planned from spring 2027, with mandatory use of the Phase 2 service from October 2027. As we move into Public Beta, Phase 2 guidance will become part of the main Digital Waste Tracking Developer Guide.
 
-Follow the [development roadmap](roadmap.md) and the [latest government policy information](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service) to stay informed.
+To stay informed, follow the [development roadmap](roadmap.md) and the [latest government policy information](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service).
 
 ## Get in touch
 
