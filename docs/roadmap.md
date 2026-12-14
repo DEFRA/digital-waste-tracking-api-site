@@ -5,15 +5,16 @@ description: Follow the Phase 2 API milestones, current Beta development and pla
 
 # Development roadmap
 
-This roadmap explains how the Phase 2 Digital Waste Tracking API is being developed during Private Beta and what software providers can prepare for ahead of Public Beta.
+This roadmap explains how the **Phase 2 Digital Waste Tracking API** is being developed during Private Beta and what software providers can prepare for ahead of Public Beta.
 
 ## Where we are now
 
-We are in Private Beta. Our current development focus is **Beta-2**, which supports end-to-end waste movement reporting with validation of individual data items and conditional requirements.
+We're in Private Beta. Our current development focus is **Beta-2**, which supports end-to-end waste movement reporting with validation of individual data items and conditional requirements.
 
-If you are participating in Private Beta, use the [Beta-2 API specification](api/openapi-beta-2.md) and [journey scenarios](journey-scenarios-beta-2.md) to assess how the API supports your existing software and customers' workflows. If you are new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
+If you're participating in Private Beta, use the [Beta-2 API specification](api/openapi-beta-2.md) and [journey scenarios](journey-scenarios-beta-2.md) to assess how the API supports your existing software and customers' workflows. If you're new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
 
-The API is still in development. A published specification does not necessarily mean that a release is available in UAT. Confirm access and release availability with the DWT team before testing.
+NOTE: The API is still in development. A published specification does not necessarily mean that a release is available in UAT. Confirm access and release availability with the DWT team before testing.
+
 
 ## Phase 2 programme timeline
 
@@ -26,7 +27,9 @@ Phase 2 covers waste carriers, brokers and dealers. The API development mileston
 | From spring 2027  | Public Beta, open to all                   |
 | From October 2027 | Mandatory use of the service               |
 
-See the [official Phase 2 timeline on GOV.UK](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service) for the latest policy information. As Phase 2 moves into Public Beta, guidance will become part of the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/).
+For the latest policy information, see the [official Phase 2 timeline on GOV.UK](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service). 
+
+As Phase 2 moves into Public Beta, guidance will become part of the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/).
 
 ## API development milestones
 
@@ -42,7 +45,7 @@ This milestone allowed software providers to assess how Movement IDs, Delivery I
 
 ### Beta-2: Create end-to-end waste movement
 
-**Current development focus — milestone: November 2026**
+**Current development focus – milestone: November 2026**
 
 Beta-2 extends the POST endpoints to validate individual data items and conditional requirements across the waste movement lifecycle.
 
@@ -67,7 +70,7 @@ Consider how your software currently retrieves, amends and cancels waste records
 
 ### Beta-4: Exceptions
 
-**Future release — not yet planned in detail**
+**Future release – not yet planned in detail**
 
 Beta-4 is intended to support handovers between carriers and situations where waste does not move as planned. Planned capabilities include retrieving, updating or cancelling deliveries, rejecting or reclassifying waste, and viewing what other parties have recorded.
 
@@ -75,6 +78,6 @@ These capabilities are not confirmed as available for testing. Consider which ex
 
 ## Preparing for upcoming releases
 
-During Private Beta, focus on validating your customers' real business workflows as well as the API contract. Use the [integration guidance](software-provider-integration-guidance.md) to assess your data and integration requirements.
+During Private Beta, focus on validating your customers' real business workflows as well as the API contract. To assess your data and integration requirements, use the [integration guidance](software-provider-integration-guidance.md).
 
 If you identify missing data, unsupported scenarios or changes that may affect your integration, share your feedback at [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk).
