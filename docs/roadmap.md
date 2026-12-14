@@ -13,8 +13,9 @@ We're in Private Beta. Our current development focus is **Beta-2**, which suppor
 
 If you're participating in Private Beta, use the [Beta-2 API specification](api/openapi-beta-2.md) and [journey scenarios](journey-scenarios-beta-2.md) to assess how the API supports your existing software and customers' workflows. If you're new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
 
-NOTE: The API is still in development. A published specification does not necessarily mean that a release is available in UAT. Confirm access and release availability with the DWT team before testing.
+!!! note
 
+    The API is still in development. A published specification does not necessarily mean that a release is available in UAT. Confirm access and release availability with the DWT team before testing.
 
 ## Phase 2 programme timeline
 
@@ -27,7 +28,7 @@ Phase 2 covers waste carriers, brokers and dealers. The API development mileston
 | From spring 2027  | Public Beta, open to all                   |
 | From October 2027 | Mandatory use of the service               |
 
-For the latest policy information, see the [official Phase 2 timeline on GOV.UK](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service). 
+For the latest policy information, see the [official Phase 2 timeline on GOV.UK](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service).
 
 As Phase 2 moves into Public Beta, guidance will become part of the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/).
 

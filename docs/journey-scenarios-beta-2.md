@@ -25,7 +25,7 @@ Start with the journeys that reflect your customers’ operations. The scenario 
 
 ## Before testing
 
-To understand the waste movement lifecycle, identifiers and business rules, use the [integration guidance](software-provider-integration-guidance.md). 
+To understand the waste movement lifecycle, identifiers and business rules, use the [integration guidance](software-provider-integration-guidance.md).
 
 Compare the information your software captures with the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
 

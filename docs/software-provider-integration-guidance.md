@@ -15,7 +15,7 @@ This guide helps software providers assess how Phase 2 of Digital Waste Tracking
 
 ### Before you start
 
-If you're not yet taking part in Phase 2 Private Beta, find out how to [participate in Private Beta](participate-in-private-beta.md). 
+If you're not yet taking part in Phase 2 Private Beta, find out how to [participate in Private Beta](participate-in-private-beta.md).
 
 If you're already participating, confirm your access to UAT and the API release available for testing with the DWT team.
 
@@ -23,7 +23,7 @@ If you're integrating with the existing Phase 1 Receipt of Waste service, use th
 
 ### Preparing your software
 
-Start by that considering your customers’ operations and select the appropriate [journey scenarios](journey-scenarios-beta-2.md). 
+Start by considering your customers’ operations and selecting the appropriate [journey scenarios](journey-scenarios-beta-2.md).
 
 Consider which organisations your software supports, how they record waste movements today and when information becomes available to them.
 
@@ -70,7 +70,7 @@ The API is organised around four stages:
 
 Use the [Beta-2 API specification](api/openapi-beta-2.md) for endpoints, request fields and responses, and the [schema explorer](schemas/beta-2.md) to explore the data structure. For API errors, see [problem types](problems/index.md).
 
-The API contract may change during Private Beta. To confirm which release is available in UAT before testing, check the [development roadmap](roadmap.md). 
+The API contract may change during Private Beta. To confirm which release is available in UAT before testing, check the [development roadmap](roadmap.md).
 
 ## 4. Business rules and data reconciliation
 
