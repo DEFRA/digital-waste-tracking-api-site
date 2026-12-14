@@ -1,4 +1,4 @@
-# OpenAPI specification — beta-3
+# OpenAPI specification — Beta-3
 
 Endpoints for this version are served under the `/beta-3` path prefix.
 
