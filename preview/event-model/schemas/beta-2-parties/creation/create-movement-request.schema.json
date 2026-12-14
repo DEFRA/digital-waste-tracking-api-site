@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Create movement request",
+  "description": "Payload for `POST /movements`, with every party in one `parties` list. A consignmentNote is required when any waste item declares hazardous properties; the service checks that, as the rule spans the waste items and the consignment note.",
+  "type": "object",
+  "properties": {
+    "parties": {
+      "type": "array",
+      "description": "Everyone involved in the Movement, one entry per party. `role` says which party it is and which fields apply. A Movement needs exactly one producer, at least one carrier and at least one receiver; brokers or dealers are optional, and more than one may be given.",
+      "items": {
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "producer",
+              "carrier",
+              "receiver",
+              "brokerOrDealer"
+            ]
+          }
+        },
+        "discriminator": {
+          "propertyName": "role"
+        },
+        "oneOf": [
+          {
+            "$ref": "../common/producer/producer-party.schema.json"
+          },
+          {
+            "$ref": "../common/carrier-party.schema.json"
+          },
+          {
+            "$ref": "../common/receiver/receiver-party.schema.json"
+          },
+          {
+            "$ref": "../common/broker-or-dealer/broker-or-dealer-entry-party.schema.json"
+          }
+        ]
+      },
+      "allOf": [
+        {
+          "description": "Exactly one party with role 'producer' is required: the producer of the waste",
+          "contains": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "const": "producer"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "description": "At least one party with role 'carrier' is required: the carriers intended to transport the waste",
+          "contains": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "const": "carrier"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "minContains": 1
+        },
+        {
+          "description": "At least one party with role 'receiver' is required: the intended receivers of the waste",
+          "contains": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "const": "receiver"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "minContains": 1
+        }
+      ]
+    },
+    "collectionDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The planned time the waste will be collected, as an ISO 8601 date-time. The actual time is given when the Collection is recorded."
+    },
+    "collectionSite": {
+      "$ref": "../common/collection-site.schema.json",
+      "description": "The place the waste will be collected from."
+    },
+    "wasteItems": {
+      "$ref": "../common/waste-item/waste-items.schema.json",
+      "description": "The items of waste in the Movement. At least one is required. Treatments are not accepted when creating a Movement.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "treatments": {
+            "not": {},
+            "description": "Not accepted when creating a Movement yet"
+          }
+        }
+      }
+    },
+    "supportingReferences": {
+      "$ref": "../common/supporting-references.schema.json",
+      "description": "References that help identify the Movement, such as a PO or job number."
+    },
+    "specialHandlingRequirements": {
+      "$ref": "../common/special-handling-requirements.schema.json",
+      "description": "Handling instructions for the waste. Leave out when there are none."
+    },
+    "consignmentNote": {
+      "$ref": "../common/consignment-note.schema.json",
+      "description": "The hazardous waste consignment note. Required when any waste item declares hazardous properties."
+    }
+  },
+  "required": [
+    "parties",
+    "wasteItems",
+    "collectionDateTime",
+    "collectionSite"
+  ],
+  "additionalProperties": false
+}
