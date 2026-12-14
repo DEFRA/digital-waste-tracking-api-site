@@ -15,23 +15,27 @@ This guide helps software providers assess how Phase 2 of Digital Waste Tracking
 
 ### Before you start
 
-If you are not yet taking part in Phase 2 Private Beta, find out how to [participate in Private Beta](participate-in-private-beta.md). If you are already participating, confirm your access to UAT and the API release available for testing with the DWT team.
+If you're not yet taking part in Phase 2 Private Beta, find out how to [participate in Private Beta](participate-in-private-beta.md). 
 
-If you are integrating with the existing Phase 1 Receipt of Waste service, use the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/).
+If you're already participating, confirm your access to UAT and the API release available for testing with the DWT team.
+
+If you're integrating with the existing Phase 1 Receipt of Waste service, use the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/).
 
 ### Preparing your software
 
-Start by selecting [journey scenarios](journey-scenarios-beta-2.md) that reflect your customers’ operations. Consider which organisations your software supports, how they record waste movements today and when information becomes available to them.
+Start by that considering your customers’ operations and select the appropriate [journey scenarios](journey-scenarios-beta-2.md). 
+
+Consider which organisations your software supports, how they record waste movements today and when information becomes available to them.
 
 Use the API specification and schema explorer to compare the data required by DWT with the data your software already captures. Identify gaps before deciding how to implement the integration.
 
 | Area to assess | Questions to consider |
 | --- | --- |
-| Data availability | Does your software already capture the required information? Who provides it, and at which point in the waste movement? |
-| Data mapping | How do your existing records map to the API fields, including mandatory and conditional requirements? |
-| Identifiers | How will your software store and associate Movement IDs and Delivery IDs with existing records? |
-| Business workflows | Do your customers’ processes support the events they need to record? How is information shared between organisations? |
-| Validation | How will your software handle API errors and help users identify and correct data issues? |
+| **Data availability** | Does your software already capture the required information? Who provides it, and at which point in the waste movement? |
+| **Data mapping** | How do your existing records map to the API fields, including mandatory and conditional requirements? |
+| **Identifiers** | How will your software store and associate Movement IDs and Delivery IDs with existing records? |
+| **Business workflows** | Do your customers’ processes support the events they need to record? How is information shared between organisations? |
+| **Validation** | How will your software handle API errors and help users identify and correct data issues? |
 
 Use the lifecycle and business rules below to inform this assessment. Successful API connectivity alone does not demonstrate that the integration supports your customers’ operations.
 
@@ -64,9 +68,9 @@ The API is organised around four stages:
 
 ## 3. API reference
 
-Use the [Beta-2 API specification](api/openapi-beta-2.md) for endpoints, request fields and responses, and the [schema explorer](schemas/beta-2.md) to explore the data structure. See [problem types](problems/index.md) for API errors.
+Use the [Beta-2 API specification](api/openapi-beta-2.md) for endpoints, request fields and responses, and the [schema explorer](schemas/beta-2.md) to explore the data structure. For API errors, see [problem types](problems/index.md).
 
-The API contract may change during Private Beta. Check the [development roadmap](roadmap.md) and confirm which release is available in UAT before testing.
+The API contract may change during Private Beta. To confirm which release is available in UAT before testing, check the [development roadmap](roadmap.md). 
 
 ## 4. Business rules and data reconciliation
 
@@ -88,7 +92,9 @@ Check whether the data is available at the point it is needed, how identifiers l
 
 If you identify missing data, difficulties mapping existing records, unsupported business scenarios or unexpected API responses, share your findings with the DWT team. Describe the business context, the API version you tested, what you expected to happen and what actually happened. Do not include personal data or credentials in your feedback.
 
-See [Participate in Private Beta](participate-in-private-beta.md) for the contact route and [Development roadmap](roadmap.md) for planned changes as we prepare for Public Beta.
+For the contact route, see [Participate in Private Beta](participate-in-private-beta.md).
+
+For planned changes as we prepare for Public Beta, see [Development roadmap](roadmap.md).
 
 ## Appendix A: glossary
 
