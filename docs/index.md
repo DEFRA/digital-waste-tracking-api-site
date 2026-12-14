@@ -5,7 +5,7 @@ description: Find Phase 2 API guidance for software providers, including Private
 
 # Digital Waste Tracking API – Phase 2
 
-This website is for software providers interested in or taking part in Phase 2 of Digital Waste Tracking (DWT). It will help you keep up to date with API development, test your integration during Private Beta and prepare for Public Beta.
+This website is for software providers interested in or taking part in **Phase 2 of Digital Waste Tracking (DWT)**. It will help you keep up to date with API development, test your integration during Private Beta and prepare for Public Beta.
 
 ## Where we are now
 
