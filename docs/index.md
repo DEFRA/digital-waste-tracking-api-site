@@ -7,6 +7,8 @@ description: Find Phase 2 API guidance for software providers, including Private
 
 This website is for software providers interested in or taking part in **Phase 2 of Digital Waste Tracking (DWT)**. It will help you keep up to date with API development, test your integration during Private Beta and prepare for Public Beta.
 
+NOTE: The API is still in development and may be subject to change at any time. 
+
 ## Where we are now
 
 We're in Private Beta, working with software providers to develop and test the API in a user acceptance testing (UAT) environment.
@@ -22,6 +24,7 @@ If you're already participating, you can assess how the API supports your softwa
 You can also explore the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
 
 If you're new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
+
 
 ## About Phase 2
 
