@@ -37,6 +37,9 @@ export const buildValidators = (schemaDir) => {
     // Errors carry the parentSchema that raised them; a conditional rule's
     // description becomes its message, as in hapi-validator.js.
     verbose: true,
+    // For beta-2-parties' `parties` list (scripts/derive-parties.js); no
+    // effect on schemas without a discriminator.
+    discriminator: true,
     code: { source: true }
   })
   addFormats(ajv, ['date-time', 'email', 'uuid'])

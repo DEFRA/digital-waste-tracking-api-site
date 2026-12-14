@@ -48,9 +48,11 @@ nav:
           - Overview: api-reference.md
           - API specifications:
               - beta-2: api/openapi-beta-2.md
+              - beta-2 (parties): api/openapi-beta-2-parties.md
               - beta-1: api/openapi-beta-1.md
           - Schema explorer:
               - beta-2: schemas/beta-2.md
+              - beta-2 (parties): schemas/beta-2-parties.md
               - beta-1: schemas/beta-1.md
               - Receipt of Waste: schemas/receipt-of-waste.md
           - Problem types: problems/index.md

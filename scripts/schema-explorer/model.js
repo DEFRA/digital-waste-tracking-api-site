@@ -266,21 +266,76 @@ const anyOfRule = (branches) => {
 }
 
 // ---------------------------------------------------------------------------
+// Count rules on a list: `allOf` parts with `contains` and minContains /
+// maxContains, e.g. beta-2-parties' "exactly one party with role 'producer'".
+// Each says how many items with one value of one property the list takes.
+
+const countRules = (schema) =>
+  (schema.allOf ?? [])
+    .filter((part) => part.contains)
+    .flatMap((part) => {
+      const props = Object.entries(part.contains.properties ?? {}).filter(
+        ([, s]) => s && 'const' in s
+      )
+      if (props.length !== 1) return []
+      const [[prop, s]] = props
+      return [
+        {
+          prop,
+          value: s.const,
+          min: part.minContains ?? 1,
+          ...(part.maxContains !== undefined ? { max: part.maxContains } : {}),
+          ...(part.description ? { description: part.description } : {})
+        }
+      ]
+    })
+
+// The value an option of a oneOf fixes for `prop`: its own const, or, for an
+// option that is itself a choice, the one value all its options share.
+const fixedValue = (node, prop) => {
+  if (node.type === 'variants') {
+    const values = new Set(node.options.map((o) => fixedValue(o.node, prop)))
+    return values.size === 1 ? [...values][0] : undefined
+  }
+  return node.fields?.find((f) => f.name === prop)?.node.constraints?.const
+}
+
+// Gives each option of a list's items the count the list allows it: a rule's
+// bounds, or any number (0..n) for an option no rule names.
+const applyCounts = (items, counts) => {
+  if (items?.type !== 'variants' || !counts.length) return
+  const prop = counts[0].prop
+  for (const o of items.options) {
+    const value = fixedValue(o.node, prop)
+    const rule = counts.find((c) => c.prop === prop && c.value === value)
+    o.count = rule
+      ? { prop, value, min: rule.min, ...(rule.max !== undefined ? { max: rule.max } : {}) }
+      : { prop, value, min: 0 }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Normalising schemas into a tree the page can render
 
+// The field whose fixed value tells the options apart, e.g. wasteSource. An
+// option that is itself a choice counts when all its own options fix the same
+// value (beta-2-parties: the producer party, whose household, commercial and
+// municipal variants all have role "producer"). Candidates are the first
+// option's fields, as before, then any other option's.
+const fieldsIn = (node) =>
+  node.type === 'variants'
+    ? node.options.flatMap((o) => fieldsIn(o.node))
+    : (node.fields ?? [])
+
 const findDiscriminator = (options) => {
-  const first = options[0]?.fields ?? []
-  return first
-    .map((f) => f.name)
-    .find((name) => {
-      const values = options.map(
-        (o) => o.fields?.find((f) => f.name === name)?.node.constraints?.const
-      )
-      return (
-        values.every((v) => v !== undefined) &&
-        new Set(values).size === values.length
-      )
-    })
+  const names = [...new Set(options.flatMap((o) => fieldsIn(o).map((f) => f.name)))]
+  return names.find((name) => {
+    const values = options.map((o) => fixedValue(o, name))
+    return (
+      values.every((v) => v !== undefined) &&
+      new Set(values).size === values.length
+    )
+  })
 }
 
 // Keywords beside a $ref apply as well as the referenced schema (2020-12), so
@@ -393,10 +448,7 @@ export const buildModel = (schemaDir, { extraExamples = {}, isValid } = {}) => {
         discriminator,
         options: options.map((o) => ({
           label: discriminator
-            ? String(
-                o.fields.find((f) => f.name === discriminator).node.constraints
-                  .const
-              )
+            ? String(fixedValue(o, discriminator))
             : (o.title ?? fragmentId(o.fragment)),
           node: o
         }))
@@ -406,6 +458,11 @@ export const buildModel = (schemaDir, { extraExamples = {}, isValid } = {}) => {
     if (types.includes('array') || schema.items) {
       node.type = 'array'
       if (schema.items) node.items = normalize(schema.items, file, stack)
+      const counts = countRules(schema)
+      if (counts.length) {
+        node.counts = counts
+        applyCounts(node.items, counts)
+      }
       return node
     }
 
