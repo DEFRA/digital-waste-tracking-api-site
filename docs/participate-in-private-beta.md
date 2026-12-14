@@ -9,27 +9,34 @@ Private Beta gives software providers an opportunity to test Phase 2 of Digital 
 
 ## Register your interest
 
-Email [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk) with:
+Email [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk) 
 
+Include:
 - your organisation name
 - the name of your waste tracking software
 - the number of UK-based waste tracking software customers
 - a contact name and email address
 
-We will get back to you about the next steps.
+We'll then get back to you about the next steps.
 
 ## Access the test environment
 
-If you are taking part in Private Beta, contact the team for guidance on accessing UAT. If you have already integrated with the Receipt of Waste API, confirm your Phase 2 access arrangements with the team.
+If you're taking part in Private Beta, contact the team for guidance on accessing UAT at [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk). 
+
+If you've already integrated with the Receipt of Waste API, confirm your Phase 2 access arrangements with the team via your usual contact.
 
 ## What to test
 
-Start with the [integration guidance](software-provider-integration-guidance.md) and select [journey scenarios](journey-scenarios-beta-2.md) that reflect your customers’ operations. Use the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md) to understand the data required.
+Start with the [integration guidance](software-provider-integration-guidance.md) and once you've identified your customers’ operations, take a look at the most suitable [journey scenarios](journey-scenarios-beta-2.md). 
+
+To understand the data required, use the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
 
 Assess whether your software can capture, map and submit the required data. Test the relevant workflows and identify any changes your software or customers may need to make.
 
 ## Share your findings
 
-We are interested in how the API supports real-world waste management processes, including gaps in data requirements, business workflows and validation.
+We're interested in how the API supports real-world waste management processes, including gaps in data requirements, business workflows and validation.
 
-Send questions, issues or feedback to [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk). Follow the [development roadmap](roadmap.md) for upcoming changes.
+Send questions, issues or feedback to [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk). 
+
+For upcoming changes, follow the [development roadmap](roadmap.md).
