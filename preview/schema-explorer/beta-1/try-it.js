@@ -41,10 +41,17 @@ const ERROR_TYPE_BY_KEYWORD = {
   exclusiveMaximum: 'OutOfRange',
   if: 'BusinessRuleViolation',
   oneOf: 'BusinessRuleViolation',
-  anyOf: 'BusinessRuleViolation'
+  anyOf: 'BusinessRuleViolation',
+  // A count rule on a list, e.g. exactly one party with role 'producer'.
+  contains: 'BusinessRuleViolation'
 }
 
-const composition = new Set(['if', 'oneOf', 'anyOf'])
+// Count rules (`contains`) and `discriminator` are only used by
+// beta-2-parties (scripts/derive-parties.js), which the API doesn't serve, so
+// hapi-validator.js has no equivalent yet; with no schema of the API using
+// them, errors.test.js is unaffected. An unknown role is reported by the enum
+// on `role`, so the discriminator's own error is a summary.
+const composition = new Set(['if', 'oneOf', 'anyOf', 'discriminator'])
 const isSpecific = (e) => !composition.has(e.keyword)
 
 const toPath = (e) => {
@@ -61,8 +68,16 @@ const isAtOrBelow = (path, ancestor) =>
 
 // A then/else branch or a `{ "not": {} }` only states a condition, and its
 // description says it ("Required when …", "Not allowed when …").
+// A count rule states one too ("Exactly one party with role 'producer' …").
 const isCondition = ({ keyword, schemaPath }) =>
-  keyword === 'not' || /\/(then|else)\/[^/]+$/.test(schemaPath)
+  keyword === 'not' ||
+  keyword === 'contains' ||
+  /\/(then|else)\/[^/]+$/.test(schemaPath)
+
+// To count, ajv tests every item against the `contains` subschema and reports
+// each that doesn't match. Those aren't faults in the items.
+const isNotInsideCountRule = ({ schemaPath }) =>
+  !schemaPath.includes('/contains/')
 
 // Field names and values go in single quotes in every message.
 const quote = (value) => `'${value}'`
@@ -91,6 +106,7 @@ const toMessage = (e) => {
  */
 const toDetails = (ajvErrors) =>
   ajvErrors
+    .filter(isNotInsideCountRule)
     // Drop an if / oneOf / anyOf summary when a more specific error explains it.
     .filter(
       (summary, _, all) =>
