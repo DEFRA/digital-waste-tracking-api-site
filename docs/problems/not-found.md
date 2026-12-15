@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API error – Not Found
+description: Understand when the API returns Not Found and how to check the endpoint, movement identifier and resource reference.
+---
+
 # Not Found
 
 |  |  |

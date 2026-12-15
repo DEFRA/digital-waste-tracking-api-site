@@ -1,3 +1,8 @@
+---
+title: Digital Waste Tracking API error – Request Entity Too Large
+description: Learn why a request may exceed the API payload size limit and how to reduce or split the submitted data.
+---
+
 # Request Entity Too Large
 
 |  |  |

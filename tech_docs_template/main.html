@@ -1,5 +1,55 @@
 {% extends "base.html" %} 
 
+{% block htmltitle %}
+  {% if page.meta and page.meta.title %}
+    <title>{{ page.meta.title }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% set seo_title = page.meta.title if page.meta and page.meta.title else page.title | striptags %}
+  {% set seo_description = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  {% set site_root = config.site_url.rstrip('/') ~ '/' %}
+  {% if page.canonical_url %}
+    <meta property="og:url" content="{{ page.canonical_url | e }}">
+  {% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:title" content="{{ seo_title | e }}">
+  <meta property="og:description" content="{{ seo_description | e }}">
+  <meta property="og:image" content="{{ (site_root ~ 'logos/defra.png') | e }}">
+  <meta property="og:image:alt" content="Defra">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ seo_title | e }}">
+  <meta name="twitter:description" content="{{ seo_description | e }}">
+  <meta name="twitter:image" content="{{ (site_root ~ 'logos/defra.png') | e }}">
+  {% if page.meta and page.meta.robots %}
+    <meta name="robots" content="{{ page.meta.robots | e }}">
+  {% endif %}
+  {% if page.canonical_url %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "{% if page.is_homepage %}WebSite{% else %}TechArticle{% endif %}",
+        {% if page.is_homepage %}
+        "name": {{ config.site_name | tojson }},
+        {% else %}
+        "headline": {{ seo_title | tojson }},
+        {% endif %}
+        "description": {{ seo_description | tojson }},
+        "url": {{ page.canonical_url | tojson }},
+        "publisher": {
+          "@type": "GovernmentOrganization",
+          "name": {{ config.site_author | tojson }}
+        }
+      }
+    </script>
+  {% endif %}
+{% endblock %}
+
 {# append our extra stylesheets#} 
 
 {# keep default content #}
@@ -199,7 +249,7 @@
         Open Government Licence v3.0</a
       >
       , except where otherwise stated <br><br><br>
-      <a href="/waste-tracking-service/api-accessibility-statement" target="_blank" rel="noopener">Accessibility Statement</a>
+      <a href="https://defra.github.io/waste-tracking-service/production/api-accessibility-statement/" target="_blank" rel="noopener">Accessibility statement for the Digital Waste Tracking Developer Guide</a>
     </div>
 
     <div class="md-copyright">

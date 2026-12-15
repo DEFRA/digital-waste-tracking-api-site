@@ -43,7 +43,10 @@ const outDir = path.resolve(outArg)
 // Versions are the beta-N subfolders (the same rule as the docs repo's schema
 // sync); a folder without any is taken to be one version itself. Sorted with
 // numeric awareness so beta-10 comes after beta-9; the last is the latest.
-const VERSION_FOLDER = /^beta-\d+$/
+// A suffixed folder (beta-2-parties, made by scripts/derive-parties.js) is a
+// variant of its beta-N for comparison: published, but never the latest.
+const VERSION_FOLDER = /^beta-\d+(-[a-z0-9-]+)?$/
+const isVariant = (slug) => !/^beta-\d+$/.test(slug)
 // Synced but not published yet (see exclude_docs in mkdocs.yml).
 const UNPUBLISHED = ['beta-3']
 const subfolders = fs
@@ -110,11 +113,11 @@ for (const { slug, model } of versions) {
   if (VERSION_NAMES[slug]) model.api.version = VERSION_NAMES[slug]
   nameRoots(model)
 }
-const latest = versions.at(-1)
+const latest = versions.findLast((v) => !isVariant(v.slug))
 
 // The order versions are listed in: beta-N newest first, then anything else
-// (the legacy ReceiptOfWaste routes) last.
-const betaNumber = (v) => Number(/^beta-(\d+)$/.exec(v.slug)?.[1] ?? -1)
+// (the legacy ReceiptOfWaste routes) last. A variant follows its beta-N.
+const betaNumber = (v) => Number(/^beta-(\d+)/.exec(v.slug)?.[1] ?? -1)
 const listed = [...versions].sort((a, b) => betaNumber(b) - betaNumber(a))
 
 const toDocument = (body, head = '') => {

@@ -207,6 +207,7 @@ svg.wires circle { fill: var(--surface); stroke: var(--wire); stroke-width: 1.6;
 .mk.forbidden::before { content: "✕"; }
 .brow.forbidden .nm { text-decoration: line-through; color: var(--faint); }
 .mk.option { border-radius: 2px; background: var(--frag); }
+.cnt { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line); border-radius: 3px; padding: 0 5px; }
 .frag-tag { font-family: var(--font-mono); font-size: 10.5px; color: var(--frag); background: var(--frag-soft); padding: 0 5px; border-radius: 3px; margin-left: 6px; font-weight: 500; }
 
 .brules { border-top: 1px dashed var(--line); padding: 6px 10px 8px; display: grid; gap: 4px; }
@@ -232,6 +233,7 @@ svg.wires circle { fill: var(--surface); stroke: var(--wire); stroke-width: 1.6;
 a.frag-pill:hover { text-decoration: underline; }
 .notes { margin: 0; padding: 8px 12px; list-style: none; background: var(--cond-soft); border-radius: var(--radius); display: grid; gap: 3px; }
 .notes li::before { content: "◆ "; color: var(--cond); font-size: 10px; }
+.counts { margin: 0; padding-left: 16px; }
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; margin: 0; font-size: 13px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; min-width: 0; }
@@ -486,6 +488,12 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
     return `at most ${plural(max, w)}`
   }
   const multiplicity = (c = {}) => `×${c.minItems ?? 0}..${c.maxItems ?? 'n'}`
+  // How many items of one kind a list takes, from its count rules
+  // (beta-2-parties: exactly one producer, at least one carrier, …).
+  const countLabel = (c) => `×${c.min}${c.max === c.min ? '' : '..' + (c.max ?? 'n')}`
+  const countText = (c) =>
+    c.max === c.min ? `exactly ${c.min}` : c.max !== undefined ? `${c.min} to ${c.max}` : c.min === 0 ? 'any number' : `at least ${c.min}`
+  const countLine = (c) => [countText(c), ' with ', h('code', {}, c.prop), ' ', h('code', {}, fmt(c.value))]
 
   const selectText = (el) => {
     try { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r) } catch {}
@@ -516,6 +524,9 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
     if (c.exclusiveMinimum !== undefined) row('Minimum', h('code', {}, '> ' + c.exclusiveMinimum))
     if (c.maximum !== undefined) row('Maximum', h('code', {}, '≤ ' + c.maximum))
     if (c.minItems !== undefined || c.maxItems !== undefined) row('Items', range(c.minItems, c.maxItems, 'item'))
+    if (n.type === 'array' && n.items?.type === 'variants' && n.items.options.some((o) => o.count)) {
+      row('How many', h('ul', { class: 'counts' }, n.items.options.filter((o) => o.count).map((o) => h('li', {}, countLine(o.count)))))
+    }
     if (c.pattern) {
       const long = c.pattern.length > 120
       const el = h('code', { class: 'pattern' + (long ? ' clamped' : '') }, c.pattern)
@@ -544,10 +555,13 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
     if (spec.kind === 'switch') {
       return spec.node.options.map((o) => {
         const p = `${spec.path}<${o.label}>`
-        return { path: p, label: o.label, kind: 'option', option: o, req: 'option', child: { kind: 'object', node: o.node, path: p, variantOf: spec } }
+        // An option can itself be a decision (beta-2-parties: the producer
+        // party is one of household, commercial or municipal).
+        const kind = o.node.type === 'variants' ? 'switch' : 'object'
+        return { path: p, label: o.label, kind: 'option', option: o, req: 'option', child: { kind, node: o.node, path: p, variantOf: spec } }
       })
     }
-    return spec.node.fields.map((f) => {
+    return (spec.node.fields || []).map((f) => {
       const p = spec.path ? `${spec.path}.${f.name}` : f.name
       return { path: p, label: f.name, kind: 'field', field: f, req: f.req, child: f.req === 'forbidden' ? null : childSpec(f.node, p) }
     })
@@ -622,8 +636,11 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
         },
         h('span', { class: 'mk ' + row.req, 'aria-label': row.req }),
         h('span', { class: 'nm' }, row.label, frag && !row.child ? h('span', { class: 'frag-tag' }, fragIdOf(frag)) : null),
-        // An empty column, kept so the row's grid is unchanged.
-        h('span', {}),
+        // An option's count in a list (×1, ×1..n, ×0..n); otherwise an empty
+        // column, kept so the row's grid is unchanged.
+        row.kind === 'option' && row.option.count
+          ? h('span', { class: 'cnt', title: `The list takes ${countText(row.option.count)} of these` }, countLabel(row.option.count))
+          : h('span', {}),
         h('span', { class: 'ty' }, row.kind === 'option' ? (row.option.node.title || '') : typeLabel(f.node)),
         row.child ? h('span', { class: 'port', 'aria-hidden': 'true' }, open ? '−' : '+') : h('span', {}))
         rows.append(b)
@@ -866,6 +883,8 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
         h('div', { class: 'badges' }, n.fragment && fragLink(n.fragment), spec.many && h('span', { class: 'badge plain' }, range(spec.many.minItems, spec.many.maxItems, 'item'))),
         n.description && h('p', {}, rich(n.description)),
         spec.kind === 'switch' && h('p', { class: 'hint' }, 'Exactly one of these variants applies, picked by the value of ', h('code', {}, n.discriminator || '?'), '. Open a variant to see the fields it needs.'),
+        spec.kind === 'switch' && n.options.some((o) => o.count) && h('dl', { class: 'facts' }, h('dt', {}, 'How many'),
+          h('dd', {}, h('ul', { class: 'counts' }, n.options.filter((o) => o.count).map((o) => h('li', {}, o.label, ': ', countText(o.count)))))),
         h('dl', { class: 'facts' }, h('dt', {}, 'Path'), h('dd', {}, h('code', {}, displayPath(spec.path)))),
         usage(n.fragment))
     }
@@ -876,7 +895,7 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
         return put(drawer,
           h('div', { class: 'eyebrow' }, 'Variant'),
           h('h3', {}, o.label),
-          h('div', { class: 'badges' }, o.node.fragment && fragLink(o.node.fragment)),
+          h('div', { class: 'badges' }, o.node.fragment && fragLink(o.node.fragment), o.count && h('span', { class: 'badge plain' }, countText(o.count) + ' in the list')),
           o.node.description && h('p', {}, rich(o.node.description)),
           h('dl', { class: 'facts' }, h('dt', {}, 'Path'), h('dd', {}, h('code', {}, displayPath(row.path)))),
           usage(o.node.fragment))
@@ -1898,7 +1917,8 @@ select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-
           reshaped()
         })
         return [h('div', { class: 'frow' }, h('span', { class: 'flabel' }, disc ? h('code', {}, disc) : 'Variant'), h('div', { class: 'fctl' }, select)),
-          current && isObj(v) ? objectBody(current.node, path, depth, disc) : null]
+          // A variant can itself be a choice (beta-2-parties' producer party).
+          current && isObj(v) ? (current.node.type === 'variants' ? body(current.node, path, depth) : objectBody(current.node, path, depth, disc)) : null]
       }
       if (node.type === 'array') {
         const items = Array.isArray(v) ? v : []
