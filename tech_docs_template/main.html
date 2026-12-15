@@ -10,6 +10,13 @@
 
 {% block extrahead %}
   {{ super() }}
+  {# Production shows no version selector (preview and test keep it). The class is set
+     in <head>, before the selector is built, so it never flashes. #}
+  <script>
+    if (/\/production(\/|$)/.test(location.pathname)) {
+      document.documentElement.classList.add("dwt-hide-version");
+    }
+  </script>
   {% set seo_title = page.meta.title if page.meta and page.meta.title else page.title | striptags %}
   {% set seo_description = page.meta.description if page.meta and page.meta.description else config.site_description %}
   {% set site_root = config.site_url.rstrip('/') ~ '/' %}
