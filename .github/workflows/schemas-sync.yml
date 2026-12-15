@@ -10,9 +10,10 @@ name: Schemas
 # can go red for a schema change someone else made in either repo — that is the
 # trade for tracking latest, and is the signal this check exists to give.
 #
-# PRs only, by choice — no cron. A change made upstream while no PR is open
-# is not reported until the next PR opens, which is the point at which anyone
-# would act on it anyway. `workflow_dispatch` is there to check on demand.
+# A backstop since schemas-auto-sync.yml commits upstream changes daily: red
+# here means upstream changed since its last run. Fix by running
+# "Schemas auto-sync" on main. PRs only; `workflow_dispatch` is there to check
+# on demand.
 on:
   pull_request:
   workflow_dispatch:

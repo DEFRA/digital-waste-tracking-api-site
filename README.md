@@ -31,7 +31,19 @@ Versions are managed with [mike](https://github.com/jimporter/mike) on the `gh-p
 - **preview**: deployed on every push to `main` (`docs-preview.yml`)
 - **test** / **production**: deployed manually with the _Deploy Release Docs_ workflow (`docs-release.yml`)
 
-Each deploy also builds the schema explorer (`schema-explorer.yml`) and publishes it in that version, e.g. `/preview/schema-explorer/`. Its beta versions are built from the schemas committed in `docs/event-model/schemas/` at the ref being deployed, the same snapshot as the API spec pages, so a schema change in the backend reaches both with `npm run schemas:sync`. The legacy page comes from a clone of the backend's `main` (or `backend_ref`). A build is reused from the cache until the schemas, the backend commit or the explorer's code changes. If the explorer fails to build, its job goes red and the version keeps the explorer it already has.
+### Automatic schema sync
+
+`docs/event-model/schemas/` is a committed copy of the JSON Schemas, examples and OpenAPI specs in `waste-movement-backend` (beta-1, beta-2) and `waste-movement-api` (beta-3 on), and it is kept current without anyone running `npm run schemas:sync`:
+
+1. Daily at 06:00 UTC, `schemas-auto-sync.yml` runs `npm run schemas:sync` (the latest `main` of both services) and stops if nothing changed. Both services are public repos, so this needs no token or secret.
+2. It runs `npm run specs:bundle`, so a broken spec fails before anything is committed.
+3. It commits `chore: sync schemas` straight to `main`, naming both upstream commits, and calls `docs-preview.yml` at that commit. A push made with `GITHUB_TOKEN` starts no workflow, so `push` alone would not deploy it.
+
+The sync only ever updates **preview**. Test and production change only when someone runs _Deploy Release Docs_.
+
+Run _Schemas auto-sync_ from the Actions tab on `main` to pick up a change sooner; from any other branch it commits in the runner but neither pushes nor deploys, which is how to try a change to it. GitHub disables a scheduled workflow after 60 days with no commit to the repo; re-enable it from the Actions tab if that happens. The `Schemas / schemas:sync` PR check stays as a backstop: red there means upstream changed since the last daily run. The workflow is a copy of the one in `digital-waste-tracking-api-docs`, whose [`docs/event-model/schemas/README.md`](https://github.com/DEFRA/digital-waste-tracking-api-docs/blob/main/docs/event-model/schemas/README.md#how-the-sync-works) has the full write-up and troubleshooting.
+
+Each deploy also builds the schema explorer (`schema-explorer.yml`) and publishes it in that version, e.g. `/preview/schema-explorer/`. Its beta versions are built from the schemas committed in `docs/event-model/schemas/` at the ref being deployed, the same snapshot as the API spec pages, so a schema change in the backend reaches both with the next schema sync (below). The legacy page comes from a clone of the backend's `main` (or `backend_ref`). A build is reused from the cache until the schemas, the backend commit or the explorer's code changes. If the explorer fails to build, its job goes red and the version keeps the explorer it already has.
 
 ## Schema explorer
 

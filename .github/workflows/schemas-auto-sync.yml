@@ -1,0 +1,146 @@
+name: Schemas auto-sync
+
+# Brings docs/event-model/schemas/ up to date with the main of
+# waste-movement-backend and waste-movement-api once a day, commits any change
+# straight to main here, and deploys the preview. Production is untouched: it
+# still only changes through docs-release.yml.
+#
+# A copy of the same workflow in digital-waste-tracking-api-docs, kept as a
+# copy so neither site's automation depends on the other repo. Only the deploy
+# it calls differs (there docs-publish.yml, here docs-preview.yml).
+#
+# Polls rather than being told by the services: both are public repos, so this
+# needs no cross-repo token — nothing tied to a person, nothing that expires.
+# The cost is lag: a schema change merged upstream lands here by the next
+# morning. Run it by hand (workflow_dispatch) to pick a change up sooner: on
+# main it commits and publishes as the schedule does; on any other branch it
+# only reports what it would commit, which is how to try a change to it safely.
+#
+# Each run syncs the latest main of BOTH repos, so a newer run covers
+# everything an older one would do — hence cancel-in-progress.
+#
+# A commit pushed with GITHUB_TOKEN starts no other workflow, so docs-preview.yml
+# would not run on its own; it is called below, at the commit this run pushed.
+#
+# GitHub disables a scheduled workflow after 60 days with no commit to the
+# repo. If the schemas go that long unchanged, re-enable it from the Actions tab.
+#
+# The `Schemas / schemas:sync` PR check (schemas-sync.yml) stays as a
+# backstop; between an upstream merge and the next run here it goes red, and
+# running this workflow clears it.
+on:
+  schedule:
+    - cron: '0 6 * * *' # 06:00 UTC daily
+  workflow_dispatch:
+
+concurrency:
+  group: schemas-auto-sync
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: 'schemas:sync'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync schemas from waste-movement-backend and waste-movement-api
+        id: sync
+        run: |
+          npm run --silent schemas:sync | tee sync.log
+          # The script's last line names both upstream commits.
+          echo "synced=$(tail -n 1 sync.log)" >> "$GITHUB_OUTPUT"
+          rm sync.log
+
+      - name: Check for changes
+        id: changes
+        run: |
+          # Stage first: a schema newly added upstream is an untracked file,
+          # which a plain `git diff` would not report.
+          git add --all -- docs/event-model/schemas
+          if git diff --cached --quiet -- docs/event-model/schemas; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo '### No changes' >> "$GITHUB_STEP_SUMMARY"
+            echo '`docs/event-model/schemas/` already matches upstream `main`.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Fails on an unresolvable $ref or an invalid spec, before anything is
+      # committed, so main keeps the last snapshot that bundled.
+      - name: Bundle and validate the specs
+        if: steps.changes.outputs.changed == 'true'
+        run: npm run specs:bundle
+
+      - name: Commit
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          SYNCED: ${{ steps.sync.outputs.synced }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            trigger="Daily scheduled sync."
+          else
+            trigger="Run by hand by $GITHUB_ACTOR."
+          fi
+          git commit --quiet -m "chore: sync schemas" -m "$SYNCED" -m "$trigger"
+          {
+            echo '### Schemas updated'
+            echo
+            echo "$SYNCED"
+            echo
+            echo '<details><summary>What changed</summary>'
+            echo
+            echo '```'
+            git show --stat --format= HEAD
+            echo '```'
+            echo
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push to main
+        id: push
+        if: steps.changes.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          # Someone may have pushed to main since the checkout. The sync only
+          # writes under docs/event-model/schemas/, which nobody edits by hand,
+          # so a rebase onto their commit does not conflict.
+          for attempt in 1 2 3; do
+            if git push --quiet origin HEAD:main; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push attempt $attempt rejected; rebasing onto origin/main"
+            git pull --quiet --rebase origin main
+          done
+          echo "::error title=Push failed::Could not push the schema sync to main after 3 attempts."
+          exit 1
+
+      - name: Report what a run on main would do
+        if: steps.changes.outputs.changed == 'true' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::notice title=Not pushed::Run on $GITHUB_REF_NAME, not main: the commit above was made but not pushed, and nothing is published."
+
+  deploy-preview:
+    needs: sync
+    if: needs.sync.outputs.sha != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/docs-preview.yml
+    with:
+      ref: ${{ needs.sync.outputs.sha }}
