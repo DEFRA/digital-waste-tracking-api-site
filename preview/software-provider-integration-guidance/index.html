@@ -688,34 +688,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/openapi-beta-2-parties/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    beta-2 (parties)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../api/openapi-beta-1/" class="md-nav__link">
         
   
@@ -810,34 +782,6 @@
     
   
     beta-2
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../schemas/beta-2-parties/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    beta-2 (parties)
   
 
     
@@ -995,10 +939,12 @@
 </div>
 <h2 id="1-introduction">1. Introduction</h2>
 <h3 id="before-you-start">Before you start</h3>
-<p>If you are not yet taking part in Phase 2 Private Beta, find out how to <a href="../participate-in-private-beta/">participate in Private Beta</a>. If you are already participating, confirm your access to UAT and the API release available for testing with the DWT team.</p>
-<p>If you are integrating with the existing Phase 1 Receipt of Waste service, use the <a href="https://defra.github.io/waste-tracking-service/production/">Digital Waste Tracking Developer Guide</a>.</p>
+<p>If you're not yet taking part in Phase 2 Private Beta, find out how to <a href="../participate-in-private-beta/">participate in Private Beta</a>.</p>
+<p>If you're already participating, confirm your access to UAT and the API release available for testing with the DWT team.</p>
+<p>If you're integrating with the existing Phase 1 Receipt of Waste service, use the <a href="https://defra.github.io/waste-tracking-service/production/">Digital Waste Tracking Developer Guide</a>.</p>
 <h3 id="preparing-your-software">Preparing your software</h3>
-<p>Start by selecting <a href="../journey-scenarios-beta-2/">journey scenarios</a> that reflect your customers’ operations. Consider which organisations your software supports, how they record waste movements today and when information becomes available to them.</p>
+<p>Start by considering your customers’ operations and selecting the appropriate <a href="../journey-scenarios-beta-2/">journey scenarios</a>.</p>
+<p>Consider which organisations your software supports, how they record waste movements today and when information becomes available to them.</p>
 <p>Use the API specification and schema explorer to compare the data required by DWT with the data your software already captures. Identify gaps before deciding how to implement the integration.</p>
 <table>
 <thead>
@@ -1009,23 +955,23 @@
 </thead>
 <tbody>
 <tr>
-<td>Data availability</td>
+<td><strong>Data availability</strong></td>
 <td>Does your software already capture the required information? Who provides it, and at which point in the waste movement?</td>
 </tr>
 <tr>
-<td>Data mapping</td>
+<td><strong>Data mapping</strong></td>
 <td>How do your existing records map to the API fields, including mandatory and conditional requirements?</td>
 </tr>
 <tr>
-<td>Identifiers</td>
+<td><strong>Identifiers</strong></td>
 <td>How will your software store and associate Movement IDs and Delivery IDs with existing records?</td>
 </tr>
 <tr>
-<td>Business workflows</td>
+<td><strong>Business workflows</strong></td>
 <td>Do your customers’ processes support the events they need to record? How is information shared between organisations?</td>
 </tr>
 <tr>
-<td>Validation</td>
+<td><strong>Validation</strong></td>
 <td>How will your software handle API errors and help users identify and correct data issues?</td>
 </tr>
 </tbody>
@@ -1074,8 +1020,8 @@
 <li><strong>Waste Delivery ID</strong> – <code>deliveryId</code> is the record created at delivery; a single Delivery ID can bundle one or more Movement IDs together</li>
 </ul>
 <h2 id="3-api-reference">3. API reference</h2>
-<p>Use the <a href="../api/openapi-beta-2/">Beta-2 API specification</a> for endpoints, request fields and responses, and the <a href="../schemas/beta-2/">schema explorer</a> to explore the data structure. See <a href="../problems/">problem types</a> for API errors.</p>
-<p>The API contract may change during Private Beta. Check the <a href="../roadmap/">development roadmap</a> and confirm which release is available in UAT before testing.</p>
+<p>Use the <a href="../api/openapi-beta-2/">Beta-2 API specification</a> for endpoints, request fields and responses, and the <a href="../schemas/beta-2/">schema explorer</a> to explore the data structure. For API errors, see <a href="../problems/">problem types</a>.</p>
+<p>The API contract may change during Private Beta. To confirm which release is available in UAT before testing, check the <a href="../roadmap/">development roadmap</a>.</p>
 <h2 id="4-business-rules-and-data-reconciliation">4. Business rules and data reconciliation</h2>
 <h3 id="41-collection-cardinality">4.1 Collection cardinality</h3>
 <p>One collection entry per physical collection event, even where loads are later combined at delivery.</p>
@@ -1086,7 +1032,8 @@
 <p>Check whether the data is available at the point it is needed, how identifiers link the events, and whether your software can handle the validation responses. Use representative test data to assess the workflow, not just whether individual API calls succeed.</p>
 <h3 id="share-your-findings">Share your findings</h3>
 <p>If you identify missing data, difficulties mapping existing records, unsupported business scenarios or unexpected API responses, share your findings with the DWT team. Describe the business context, the API version you tested, what you expected to happen and what actually happened. Do not include personal data or credentials in your feedback.</p>
-<p>See <a href="../participate-in-private-beta/">Participate in Private Beta</a> for the contact route and <a href="../roadmap/">Development roadmap</a> for planned changes as we prepare for Public Beta.</p>
+<p>For the contact route, see <a href="../participate-in-private-beta/">Participate in Private Beta</a>.</p>
+<p>For planned changes as we prepare for Public Beta, see <a href="../roadmap/">Development roadmap</a>.</p>
 <h2 id="appendix-a-glossary">Appendix A: glossary</h2>
 <table>
 <thead>
