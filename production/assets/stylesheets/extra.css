@@ -244,3 +244,8 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Production hides the mike version selector; see extrahead in main.html. */
+.dwt-hide-version .md-version {
+  display: none;
+}

@@ -6,12 +6,16 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Find Phase 2 API error types, RFC 9457 response details and guidance for handling waste movement validation failures.">
+      
+      
+        <meta name="author" content="Department for Environment, Food & Rural Affairs (Defra)">
       
       
         <link rel="canonical" href="https://defra.github.io/digital-waste-tracking-api-site/production/problems/">
       
       
-        <link rel="prev" href="../api/openapi-beta-1/">
+        <link rel="prev" href="../schemas/receipt-of-waste/">
       
       
       
@@ -19,13 +23,13 @@
       
       
       <link rel="icon" href="../favicons/defra.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
-      
-        <title>Problem types - Digital Waste Tracking API</title>
-      
-    
+  
+    <title>Digital Waste Tracking API – Problem types</title>
+  
+
     
   
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
@@ -68,6 +72,48 @@
 
     
     
+  
+  
+  <script>
+    if (/\/production(\/|$)/.test(location.pathname)) {
+      document.documentElement.classList.add("dwt-hide-version");
+    }
+  </script>
+  
+  
+  
+  
+    <meta property="og:url" content="https://defra.github.io/digital-waste-tracking-api-site/production/problems/">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Waste Tracking Phase 2 API">
+  <meta property="og:title" content="Digital Waste Tracking API – Problem types">
+  <meta property="og:description" content="Find Phase 2 API error types, RFC 9457 response details and guidance for handling waste movement validation failures.">
+  <meta property="og:image" content="https://defra.github.io/digital-waste-tracking-api-site/production/logos/defra.png">
+  <meta property="og:image:alt" content="Defra">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Digital Waste Tracking API – Problem types">
+  <meta name="twitter:description" content="Find Phase 2 API error types, RFC 9457 response details and guidance for handling waste movement validation failures.">
+  <meta name="twitter:image" content="https://defra.github.io/digital-waste-tracking-api-site/production/logos/defra.png">
+  
+  
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        
+        "headline": "Digital Waste Tracking API \u2013 Problem types",
+        
+        "description": "Find Phase 2 API error types, RFC 9457 response details and guidance for handling waste movement validation failures.",
+        "url": "https://defra.github.io/digital-waste-tracking-api-site/production/problems/",
+        "publisher": {
+          "@type": "GovernmentOrganization",
+          "name": "Department for Environment, Food \u0026 Rural Affairs (Defra)"
+        }
+      }
+    </script>
+  
+
   </head>
   
   
@@ -105,7 +151,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="Digital Waste Tracking API" class="md-header__button md-logo" aria-label="Digital Waste Tracking API" data-md-component="logo">
+    <a href=".." title="Digital Waste Tracking Phase 2 API" class="md-header__button md-logo" aria-label="Digital Waste Tracking Phase 2 API" data-md-component="logo">
       
   <img src="../logos/defra.png" alt="logo">
 
@@ -118,13 +164,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Digital Waste Tracking API
+            Digital Waste Tracking Phase 2 API
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Problem types
+              Digital Waste Tracking API – Problem types
             
           </span>
         </div>
@@ -218,8 +264,6 @@
           
   
   
-    
-  
   Digital Waste Tracking
 
         </a>
@@ -258,12 +302,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="Digital Waste Tracking API" class="md-nav__button md-logo" aria-label="Digital Waste Tracking API" data-md-component="logo">
+    <a href=".." title="Digital Waste Tracking Phase 2 API" class="md-nav__button md-logo" aria-label="Digital Waste Tracking Phase 2 API" data-md-component="logo">
       
   <img src="../logos/defra.png" alt="logo">
 
     </a>
-    Digital Waste Tracking API
+    Digital Waste Tracking Phase 2 API
   </label>
   
     <div class="md-nav__source">
@@ -290,24 +334,6 @@
   
     
     
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
     
     
       
@@ -324,9 +350,8 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href=".." class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
   
   
   <span class="md-ellipsis">
@@ -340,14 +365,8 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_1">
@@ -360,6 +379,60 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../participate-in-private-beta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Participate in Private Beta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -450,6 +523,136 @@
                 
   
   
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1_6" id="__nav_1_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_6_2" id="__nav_1_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
@@ -460,7 +663,7 @@
   <span class="md-ellipsis">
     
   
-    API spec (beta-2)
+    beta-2
   
 
     
@@ -488,7 +691,7 @@
   <span class="md-ellipsis">
     
   
-    API spec (beta-1)
+    beta-1
   
 
     
@@ -497,6 +700,156 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_6_3" id="__nav_1_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema explorer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Schema explorer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schemas/beta-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    beta-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schemas/beta-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    beta-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schemas/receipt-of-waste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receipt of Waste
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -534,6 +887,14 @@
   
 
       </a>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -681,6 +1042,9 @@
 
 
 
+  
+  
+
 
 
 
@@ -740,7 +1104,7 @@
         Open Government Licence v3.0</a
       >
       , except where otherwise stated <br><br><br>
-      <a href="/waste-tracking-service/api-accessibility-statement" target="_blank" rel="noopener">Accessibility Statement</a>
+      <a href="https://defra.github.io/waste-tracking-service/production/api-accessibility-statement/" target="_blank" rel="noopener">Accessibility statement for the Digital Waste Tracking Developer Guide</a>
     </div>
 
     <div class="md-copyright">
@@ -771,7 +1135,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["announce.dismiss", "navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "content.code.copy", "search.suggest", "search.share", "content.action.view", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "production", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["announce.dismiss", "navigation.tabs", "navigation.tabs.sticky", "content.code.copy", "search.suggest", "search.share", "content.action.view", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "production", "provider": "mike"}}</script>
     
     
   
