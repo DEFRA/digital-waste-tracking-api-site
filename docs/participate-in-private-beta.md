@@ -9,9 +9,8 @@ Private Beta gives software providers an opportunity to test Phase 2 of Digital 
 
 ## Register your interest
 
-Email [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk)
+Email [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk) and include:
 
-Include:
 - your organisation name
 - the name of your waste tracking software
 - the number of UK-based waste tracking software customers

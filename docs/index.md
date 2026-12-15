@@ -19,12 +19,9 @@ Our current development focus is **Beta-2**, which introduces end-to-end waste m
 
 For current capabilities and planned releases, see the [development roadmap](roadmap.md).
 
-
 ## Policy
 
 Government policy on the Digital Waste Tracking service is evolving as the digital solution develops. [See the latest policy information](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service).
-
-
 
 ## Taking part in Private Beta
 
