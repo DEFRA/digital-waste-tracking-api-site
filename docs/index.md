@@ -1,64 +1,58 @@
-# Digital Waste Tracking API
+---
+title: Digital Waste Tracking API – Phase 2 Private Beta
+description: Find Phase 2 API guidance for software providers, including Private Beta testing, integration support and plans for Public Beta.
+---
 
-Digital Waste Tracking (DWT) is a UK cross-government programme to build a single digital service for tracking waste movements, ultimately replacing paper-based waste transfer notes (WTNs). Its main aims are to reduce waste crime and misclassification, improve data on how waste moves domestically to support the transition to a circular economy, and cut the administrative burden of the current fragmented, paper-based system.
+# Digital Waste Tracking API – Phase 2
 
-To support this service, the DWT team is developing an API which will integrate with third-party solutions to create an optimised service that works for all parties, including producers, brokers, carriers/drivers and receivers of waste.
+This website is for software providers interested in or taking part in **Phase 2 of Digital Waste Tracking (DWT)**. It will help you keep up to date with API development, test your integration during Private Beta and prepare for Public Beta.
 
-This hub includes all the current documentation relating to the API development project for software providers. It will be updated on a regular basis as the service develops.
+!!! note
 
-**Note:** _The Beta DWT API is still in development and may change at any time. If we're already in touch with you as part of our private beta trial, we’ll let you know when updates occur. Or you can check back here for the latest information._
+    The API is still in development and may be subject to change at any time.
 
-<br>
+## Where we are now
 
-## Overview – DWT Phase 2
+We're in Private Beta, working with software providers to develop and test the API in a user acceptance testing (UAT) environment.
 
-The new Digital Waste Tracking API is part of Phase 2 of Defra’s Digital Waste Tracking service. Phase 2 extends the responsibility for waste tracking to carriers, brokers and dealers. It moves from private beta in autumn 2026 to public beta from spring 2027, and use of the service will be mandatory from October 2027.
+Our current development focus is **Beta-2**, which introduces end-to-end waste movement recording with data validation. The API is still in development and may change during Private Beta.
 
-Phase 1 covers receivers of waste through the [Receipt of Waste API](https://www.gov.uk/guidance/report-receipt-of-waste), which many receiving sites are already using. Use of the service is mandatory for receiving sites from October 2026 in England and Wales, and from January 2027 in Scotland and Northern Ireland.
-
-<br>
-
-## Current status
-
-The team is currently focused on Beta-2, with key input from software providers across a range of journey scenarios to further develop and refine the service.
-
-The first 'development milestone' of the service was Beta-1, completed in Sep/Oct 2026. This rollout tested basic API interactions in a sandbox environment to ensure proof of concept and identify potential issues.
-
-<br>
+For current capabilities and planned releases, see the [development roadmap](roadmap.md).
 
 ## Policy
 
 Government policy on the Digital Waste Tracking service is evolving as the digital solution develops. [See the latest policy information](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service).
 
-<br>
+## Taking part in Private Beta
 
-## Want to get involved?
+If you're already participating, you can assess how the API supports your software and your customers’ business processes by using the [integration guidance](software-provider-integration-guidance.md) and [journey scenarios](journey-scenarios-beta-2.md).
 
-Email us at [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk)
+You can also explore the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
 
-Give us your organisation name, waste tracking software name, number of UK-based waste tracking software customers, a contact name, and email. We’ll get back to you as soon as we can.
+If you're new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
 
-[More about registering interest in the DWT API](https://defra.github.io/waste-tracking-service/production/api-register-as-a-software-provider/).
+## About Phase 2
 
-<br>
+Digital Waste Tracking is a UK cross-government programme to improve how waste movements are recorded, reduce waste crime and misclassification, improve waste data and reduce administrative burdens.
 
-## Pages
+Phase 2 extends responsibility for waste tracking to carriers, brokers and dealers. The API is being developed to support four events in the waste movement lifecycle: creation, collection, delivery and receipt.
 
-- [Development roadmap](roadmap.md): where we’re going, and when we plan to get there.
-- [Software provider integration guidance](software-provider-integration-guidance.md): what you’ll need to get set up on our test system.
-- [Journey scenarios (beta-2)](journey-scenarios-beta-2.md): the journeys available to test.
-- [API specification (beta-2)](api/openapi-beta-2.md): the endpoints, request fields and responses.
-- [Problem types](problems/index.md): the errors the API returns, and how to handle them.
+![DWT events](images/dwt-movement-delivery-events.png){width="600"}
 
-<br>
+## Existing Receipt of Waste service (Phase 1)
 
-## Waste movement delivery events
+Phase 1 covers receivers of waste and is already in production. Use of the service is mandatory for receiving sites from October 2026 in England and Wales, and from January 2027 in Scotland and Northern Ireland.
 
-The API will support all four significant events in the waste movement cycle:
+For guidance on integrating with the existing service, go to the [Digital Waste Tracking Developer Guide](https://defra.github.io/waste-tracking-service/production/).
 
-- Arrange movement of waste (creation)
-- Collection of waste (collection)
-- Delivery of waste (delivery)
-- Receipt of waste (receipt)
+For information about reporting waste receipts, see [Report receipt of waste on GOV.UK](https://www.gov.uk/guidance/report-receipt-of-waste).
 
-![DWT events](images/dwt-movement-delivery-events.png){ width="600" }
+## Preparing for Public Beta
+
+Public Beta is planned from spring 2027, with mandatory use of the Phase 2 service from October 2027. As we move into Public Beta, Phase 2 guidance will become part of the main Digital Waste Tracking Developer Guide.
+
+To stay informed, follow the [development roadmap](roadmap.md) and the [latest government policy information](https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service).
+
+## Get in touch
+
+For questions or feedback, email [wasteuserresearch@defra.gov.uk](mailto:wasteuserresearch@defra.gov.uk).
