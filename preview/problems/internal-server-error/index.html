@@ -72,6 +72,12 @@
     
   
   
+  <script>
+    if (/\/production(\/|$)/.test(location.pathname)) {
+      document.documentElement.classList.add("dwt-hide-version");
+    }
+  </script>
+  
   
   
   
