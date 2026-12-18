@@ -19,18 +19,21 @@ import { config } from '../../../src/config.js'
 import { browserModule } from './schemas.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const utilsSrc = path.resolve(
-  here,
-  '../../../node_modules/@defra/waste-movement-utils/src'
-)
+const nodeModules = path.resolve(here, '../../../node_modules')
+const utilsSrc = path.join(nodeModules, '@defra/waste-movement-utils/src')
+// The utils package re-exports this one, which holds the HTTP status codes.
+const platformSrc = path.join(nodeModules, '@defra/waste-movement-platform/src')
 const configFile = path.resolve(here, '../../../src/config.js')
 const schemasFile = path.join(here, 'schemas.js')
 
-// What the bundled code imports from the utils package index.
+// What the bundled code imports from the utils package index, by the file
+// that defines it.
 const UTILS_EXPORTS = {
-  'schemas/receipt.js': ['receiveMovementRequestSchema'],
-  'helpers/validation-error-formatter.js': ['validationErrorFormatter'],
-  'constants/http-status-codes.js': ['HTTP_STATUS']
+  [path.join(utilsSrc, 'schemas/receipt.js')]: ['receiveMovementRequestSchema'],
+  [path.join(utilsSrc, 'helpers/validation-error-formatter.js')]: [
+    'validationErrorFormatter'
+  ],
+  [path.join(platformSrc, 'constants/http-status-codes.js')]: ['HTTP_STATUS']
 }
 // The config the bundled code reads.
 const CONFIG_KEYS = ['bulk.recordLimit']
@@ -60,7 +63,7 @@ const shimsFor = (fragmentFiles) => ({
       contents: Object.entries(UTILS_EXPORTS)
         .map(
           ([file, names]) =>
-            `export { ${names.join(', ')} } from ${JSON.stringify(path.join(utilsSrc, file))}`
+            `export { ${names.join(', ')} } from ${JSON.stringify(file)}`
         )
         .join('\n'),
       resolveDir: utilsSrc,
