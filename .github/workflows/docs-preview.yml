@@ -9,18 +9,6 @@ on:
       backend_ref:
         description: waste-movement-backend branch, tag or SHA to build the schema explorer from
         default: main
-  # Called by schemas-auto-sync.yml after it pushes a schema sync: its push
-  # uses GITHUB_TOKEN, which starts no workflow, so `push` alone would miss it.
-  workflow_call:
-    inputs:
-      ref:
-        description: Commit to deploy (default the triggering commit, which for a call from schemas-auto-sync.yml is main before its sync)
-        type: string
-        default: ''
-      backend_ref:
-        description: waste-movement-backend branch, tag or SHA to build the schema explorer from
-        type: string
-        default: main
 
 permissions:
   contents: read
@@ -31,7 +19,6 @@ jobs:
   schema-explorer:
     uses: ./.github/workflows/schema-explorer.yml
     with:
-      ref: ${{ inputs.ref || '' }}
       backend_ref: ${{ inputs.backend_ref || 'main' }}
 
   deploy-preview:
@@ -43,7 +30,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.ref || '' }}
           fetch-depth: 0 # Required for mike
 
       - name: Configure Git credentials
@@ -55,7 +41,6 @@ jobs:
         with:
           python-version: '3.x'
 
-      # No caching: this job checks out `inputs.ref` with a write token (cache poisoning).
       - run: pip install mkdocs-material mike mkdocs-swagger-ui-tag
 
       - uses: actions/setup-node@v4

@@ -10,8 +10,8 @@ name: Schemas
 # can go red for a schema change someone else made in either repo — that is the
 # trade for tracking latest, and is the signal this check exists to give.
 #
-# A backstop since schemas-auto-sync.yml commits upstream changes daily: red
-# here means upstream changed since its last run. Fix by running
+# A backstop since schemas-auto-sync.yml opens a PR with upstream changes
+# daily: red here means upstream changed since its last run. Fix by running
 # "Schemas auto-sync" on main. PRs only; `workflow_dispatch` is there to check
 # on demand.
 on:

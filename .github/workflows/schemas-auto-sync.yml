@@ -1,26 +1,29 @@
 name: Schemas auto-sync
 
 # Brings docs/event-model/schemas/ up to date with the main of
-# waste-movement-backend and waste-movement-api once a day, commits any change
-# straight to main here, and deploys the preview. Production is untouched: it
-# still only changes through docs-release.yml.
+# waste-movement-backend and waste-movement-api once a day, and opens a PR
+# with any change. A person approves the PR's workflows and merges it; the
+# merge deploys the preview. Production is untouched: it still only changes
+# through docs-release.yml.
+#
+# Why a PR a person merges: main is protected (PR required, `test` must pass),
+# and the workflows of a PR opened with GITHUB_TOKEN wait for a maintainer's
+# approval, so the bot cannot get `test` to report and merge on its own. Needs
+# Settings -> Actions -> General -> "Allow GitHub Actions to create and approve
+# pull requests".
 #
 # A copy of the same workflow in digital-waste-tracking-api-docs, kept as a
-# copy so neither site's automation depends on the other repo. Only the deploy
-# it calls differs (there docs-publish.yml, here docs-preview.yml).
+# copy so neither site's automation depends on the other repo.
 #
 # Polls rather than being told by the services: both are public repos, so this
 # needs no cross-repo token — nothing tied to a person, nothing that expires.
 # The cost is lag: a schema change merged upstream lands here by the next
 # morning. Run it by hand (workflow_dispatch) to pick a change up sooner: on
-# main it commits and publishes as the schedule does; on any other branch it
-# only reports what it would commit, which is how to try a change to it safely.
+# main it opens the PR as the schedule does; on any other branch it only
+# reports what it would commit, which is how to try a change to it safely.
 #
 # Each run syncs the latest main of BOTH repos, so a newer run covers
 # everything an older one would do — hence cancel-in-progress.
-#
-# A commit pushed with GITHUB_TOKEN starts no other workflow, so docs-preview.yml
-# would not run on its own; it is called below, at the commit this run pushed.
 #
 # GitHub disables a scheduled workflow after 60 days with no commit to the
 # repo. If the schemas go that long unchanged, re-enable it from the Actions tab.
@@ -45,11 +48,18 @@ jobs:
     name: 'schemas:sync'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-    outputs:
-      sha: ${{ steps.push.outputs.sha }}
+      contents: write # push the sync branch
+      pull-requests: write # open the PR
+    env:
+      BRANCH: chore/schemas-sync
+      GH_TOKEN: ${{ github.token }}
     steps:
+      # On main, check out main as it is now, not the commit the run started
+      # from: a re-run keeps its original GITHUB_SHA, so without this, re-running
+      # after main moved would rebuild the sync branch on a stale commit.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
 
       - uses: actions/setup-node@v4
         with:
@@ -113,34 +123,29 @@ jobs:
             echo '</details>'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Push to main
+      # The branch belongs to this workflow: force-pushing replaces whatever an
+      # earlier run left there with a commit on top of current main.
+      - name: Push the sync branch
         id: push
         if: steps.changes.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        run: git push --quiet --force origin "HEAD:refs/heads/$BRANCH"
+
+      # Reuses the PR an earlier run left open. Skips PRs from forks, which can
+      # use the same branch name.
+      - name: Open the pull request
+        if: steps.push.outcome == 'success'
         run: |
-          # Someone may have pushed to main since the checkout. The sync only
-          # writes under docs/event-model/schemas/, which nobody edits by hand,
-          # so a rebase onto their commit does not conflict.
-          for attempt in 1 2 3; do
-            if git push --quiet origin HEAD:main; then
-              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "Push attempt $attempt rejected; rebasing onto origin/main"
-            git pull --quiet --rebase origin main
-          done
-          echo "::error title=Push failed::Could not push the schema sync to main after 3 attempts."
-          exit 1
+          pr=$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
+          if [ -z "$pr" ]; then
+            url=$(gh pr create --base main --head "$BRANCH" --title "chore: sync schemas" \
+              --body "Opened by the _Schemas auto-sync_ workflow. To merge: approve its workflows to run, wait for \`test\` to pass, then merge. Merging deploys the preview.")
+          else
+            url=$(gh pr view "$pr" --json url --jq .url)
+          fi
+          echo "PR to approve and merge: $url" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Report what a run on main would do
         if: steps.changes.outputs.changed == 'true' && github.ref != 'refs/heads/main'
         run: |
-          echo "::notice title=Not pushed::Run on $GITHUB_REF_NAME, not main: the commit above was made but not pushed, and nothing is published."
-
-  deploy-preview:
-    needs: sync
-    if: needs.sync.outputs.sha != ''
-    permissions:
-      contents: write
-    uses: ./.github/workflows/docs-preview.yml
-    with:
-      ref: ${{ needs.sync.outputs.sha }}
+          echo "::notice title=Not pushed::Run on $GITHUB_REF_NAME, not main: the commit above was made but not pushed, and no PR was opened."
