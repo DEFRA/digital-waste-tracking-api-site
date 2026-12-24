@@ -37,4 +37,4 @@ The resource in the request path does not exist, so nothing was stored.
 
 - Check that the ID in the path is exactly the one the API returned. For example, use the `movementId` from `POST /movements` or the `deliveryId` from `POST /deliveries`.
 - Check that you are sending the request to the same environment that created the ID.
-- Check the path, API version prefix (for example `/beta-1`) and HTTP method against the API spec for the version you are calling: [beta-2](../api/openapi-beta-2.md) or [beta-1](../api/openapi-beta-1.md).
+- Check the path, API version prefix (for example `/beta-1`) and HTTP method against the API spec for the version you are calling: [beta-3](../api/openapi-beta-3.md), [beta-2](../api/openapi-beta-2.md) or [beta-1](../api/openapi-beta-1.md).

@@ -1,6 +1,6 @@
 ---
 title: Digital Waste Tracking Phase 2 – API reference
-description: Compare Beta-1 and Beta-2 specifications, schema explorers and error guidance for the Digital Waste Tracking Phase 2 API.
+description: Compare Beta-1, Beta-2 and Beta-3 specifications, schema explorers and error guidance for the Digital Waste Tracking Phase 2 API.
 ---
 
 # API reference
@@ -13,13 +13,15 @@ Use this reference to develop and test your Phase 2 integration during Private B
 
 ## Choose an API version
 
-Beta-2 is the current published development milestone. Start with this version when assessing the API against your customers’ business processes.
+Beta-3 is the latest release. Start with this version when assessing the API against your customers’ business processes. For what's changed since Beta-2, including breaking changes, see [what's new](release-notes.md#beta-3).
 
 | API version | API specification | Schema explorer |
 | --- | --- | --- |
-| Beta-2 | [Beta-2 API specification](api/openapi-beta-2.md) | [Beta-2 schema explorer](schemas/beta-2.md) |
+| Beta-3 | [Beta-3 API specification](api/openapi-beta-3.md) | [Beta-3 schema explorer](schemas/beta-3.md) |
 
-Beta-1 remains available as reference material for the earlier contract testing milestone:
+Beta-2 and Beta-1 remain available as reference material for earlier milestones:
+
+[Beta-2 API specification](api/openapi-beta-2.md) | [Beta-2 schema explorer](schemas/beta-2.md)
 
 [Beta-1 API specification](api/openapi-beta-1.md) | [Beta-1 schema explorer](schemas/beta-1.md)
 
@@ -36,7 +38,7 @@ Use the specification to identify the endpoints as well as the request and respo
 
 A successful schema check does not replace testing against the API in UAT.
 
-For guidance on mapping your existing data and testing real business workflows, see the [integration guidance](software-provider-integration-guidance.md) and [Beta-2 journey scenarios](journey-scenarios-beta-2.md).
+For guidance on mapping your existing data and testing real business workflows, see the [integration guidance](software-provider-integration-guidance.md) and [Beta-3 journey scenarios](journey-scenarios-beta-3.md).
 
 ## Handling API errors
 

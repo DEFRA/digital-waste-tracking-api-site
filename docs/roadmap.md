@@ -9,9 +9,9 @@ This roadmap explains how the **Phase 2 Digital Waste Tracking API** is being de
 
 ## Where we are now
 
-We're in Private Beta. Our current development focus is **Beta-2**, which supports end-to-end waste movement reporting with validation of individual data items and conditional requirements.
+We're in Private Beta. The latest release is **Beta-3**, which lets you read, correct and cancel the records you create. For what's changed since Beta-2, including breaking changes, see [what's new](release-notes.md#beta-3).
 
-If you're participating in Private Beta, use the [Beta-2 API specification](api/openapi-beta-2.md) and [journey scenarios](journey-scenarios-beta-2.md) to assess how the API supports your existing software and customers' workflows. If you're new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
+If you're participating in Private Beta, use the [Beta-3 API specification](api/openapi-beta-3.md) and [journey scenarios](journey-scenarios-beta-3.md) to assess how the API supports your existing software and customers' workflows. If you're new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
 
 !!! note
 
@@ -46,34 +46,58 @@ This milestone allowed software providers to assess how Movement IDs, Delivery I
 
 ### Beta-2: Create end-to-end waste movement
 
-**Current development focus – milestone: November 2026**
+**Completed: November 2026**
 
 Beta-2 extends the POST endpoints to validate individual data items and conditional requirements across the waste movement lifecycle.
 
-| Capability              | Identifier used       |
-| ----------------------- | --------------------- |
-| Report a waste movement |                       |
-| Report a collection     | Movement ID           |
-| Report a delivery       | Array of Movement IDs |
-| Report a receipt        | Delivery ID           |
+| Capability | Identifier you send | New identifier returned |
+| --- | --- | --- |
+| Report a waste movement | None | Movement ID |
+| Report a collection | Movement ID | None |
+| Report a delivery | Array of Movement IDs | One or more Delivery IDs |
+| Report a receipt | Delivery ID | None |
+| Report a receipt without a Delivery ID | None | Delivery ID |
 
 Use this milestone to assess whether your software captures the required data, how that data maps to the DWT schema, and how your software handles validation messages and relevant business scenarios.
 
 See the [Beta-2 API specification](api/openapi-beta-2.md), [schema explorer](schemas/beta-2.md) and [journey scenarios](journey-scenarios-beta-2.md).
 
-### Beta-3: Retrieve, update and cancel
+### Beta-3: Read, correct and cancel
 
-**Planned: January 2027**
+**Latest release – available now**
 
-Beta-3 is planned to introduce GET, PUT and DELETE endpoints for movements, collections and receipts. Receiving sites will also be able to retrieve delivery details at receipt.
+Beta-3 adds GET, PUT and DELETE endpoints, so you can read, correct and cancel the records your organisation creates. Anyone using the API can also request the journey details of a Movement or Delivery if they know its ID.
 
-Consider how your software currently retrieves, amends and cancels waste records, and how these processes could work with the planned API capabilities.
+| Record               | Read | Correct | Cancel             |
+| -------------------- | ---- | ------- | ------------------ |
+| Movement             | Yes  | Yes     | Yes                |
+| Collection           | Yes  | Yes     | Yes                |
+| Delivery             | Yes  | No      | Non-hazardous only |
+| Receipt              | Yes  | Yes     | Yes                |
+| Undocumented receipt | Yes  | Yes     | Yes                |
+
+Beta-3 also changes how deliveries and undocumented receipts are recorded. These are breaking changes from Beta-2 – see [what's new](release-notes.md#beta-3).
+
+The identifiers you send and get back in Beta-3 are:
+
+| Capability | Identifier you send | New identifier returned |
+| --- | --- | --- |
+| Report a waste movement | None | Movement ID |
+| Report a collection | Movement ID | None |
+| Report a non-hazardous delivery | Array of Movement IDs | One Delivery ID |
+| Report a hazardous delivery | Movement ID | Delivery ID, the same as the Movement ID |
+| Report a receipt | Delivery ID | None |
+| Report a receipt without a Delivery ID | None | Undocumented receipt ID |
+
+Use this milestone to assess how your software reads, corrects and cancels waste records, and how it handles cancelled IDs further along the waste movement chain.
+
+See the [Beta-3 API specification](api/openapi-beta-3.md), [schema explorer](schemas/beta-3.md) and [journey scenarios](journey-scenarios-beta-3.md).
 
 ### Beta-4: Exceptions
 
 **Future release – not yet planned in detail**
 
-Beta-4 is intended to support handovers between carriers and situations where waste does not move as planned. Planned capabilities include retrieving, updating or cancelling deliveries, rejecting or reclassifying waste, and viewing what other parties have recorded.
+Beta-4 is intended to support handovers between carriers and situations where waste does not move as planned. Planned capabilities include rejecting or reclassifying waste.
 
 These capabilities are not confirmed as available for testing. Consider which exceptions occur in your customers' operations and share relevant examples with the DWT team.
 
