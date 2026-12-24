@@ -7,7 +7,13 @@ description: Find Phase 2 API guidance for software providers, including Private
 
 This website is for software providers interested in or taking part in **Phase 2 of Digital Waste Tracking (DWT)**. It will help you keep up to date with API development, test your integration during Private Beta and prepare for Public Beta.
 
-!!! note
+!!! **Beta-3 is now available**
+
+    You can now read, correct and cancel the records you create. There are also some **breaking changes** to how you record deliveries and undocumented receipts.
+
+    [Read what's changed in Beta-3](release-notes.md#beta-3)
+
+!!! Note
 
     The API is still in development and may be subject to change at any time.
 
@@ -15,9 +21,9 @@ This website is for software providers interested in or taking part in **Phase 2
 
 We're in Private Beta, working with software providers to develop and test the API in a user acceptance testing (UAT) environment.
 
-Our current development focus is **Beta-2**, which introduces end-to-end waste movement recording with data validation. The API is still in development and may change during Private Beta.
+The latest release is **Beta-3**, which lets you read, correct and cancel the records you create. The API is still in development and may change during Private Beta.
 
-For current capabilities and planned releases, see the [development roadmap](roadmap.md).
+For what's changed in each release, see [what's new](release-notes.md). For planned releases, see the [development roadmap](roadmap.md).
 
 ## Policy
 
@@ -25,9 +31,9 @@ Government policy on the Digital Waste Tracking service is evolving as the digit
 
 ## Taking part in Private Beta
 
-If you're already participating, you can assess how the API supports your software and your customers’ business processes by using the [integration guidance](software-provider-integration-guidance.md) and [journey scenarios](journey-scenarios-beta-2.md).
+If you're already participating, you can assess how the API supports your software and your customers’ business processes by using the [integration guidance](software-provider-integration-guidance.md) and [journey scenarios](journey-scenarios-beta-3.md).
 
-You can also explore the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
+You can also explore the [Beta-3 API specification](api/openapi-beta-3.md) and [schema explorer](schemas/beta-3.md).
 
 If you're new to Phase 2, find out how to [participate in Private Beta](participate-in-private-beta.md).
 

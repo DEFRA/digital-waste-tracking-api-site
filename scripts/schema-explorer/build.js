@@ -44,8 +44,9 @@ const outDir = path.resolve(outArg)
 // sync); a folder without any is taken to be one version itself. Sorted with
 // numeric awareness so beta-10 comes after beta-9; the last is the latest.
 const VERSION_FOLDER = /^beta-\d+$/
-// Synced but not published yet (see exclude_docs in mkdocs.yml).
-const UNPUBLISHED = ['beta-3']
+// Synced but not published yet. Also list the version under exclude_docs in
+// mkdocs.yml and leave it out of nav.
+const UNPUBLISHED = []
 const subfolders = fs
   .readdirSync(schemasRoot, { withFileTypes: true })
   .filter((e) => e.isDirectory() && VERSION_FOLDER.test(e.name))

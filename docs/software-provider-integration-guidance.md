@@ -23,7 +23,7 @@ If you're integrating with the existing Phase 1 Receipt of Waste service, use th
 
 ### Preparing your software
 
-Start by considering your customers’ operations and selecting the appropriate [journey scenarios](journey-scenarios-beta-2.md).
+Start by considering your customers’ operations and selecting the appropriate [journey scenarios](journey-scenarios-beta-3.md).
 
 Consider which organisations your software supports, how they record waste movements today and when information becomes available to them.
 
@@ -68,7 +68,7 @@ The API is organised around four stages:
 
 ## 3. API reference
 
-Use the [Beta-2 API specification](api/openapi-beta-2.md) for endpoints, request fields and responses, and the [schema explorer](schemas/beta-2.md) to explore the data structure. For API errors, see [problem types](problems/index.md).
+Use the [Beta-3 API specification](api/openapi-beta-3.md) for endpoints, request fields and responses, and the [schema explorer](schemas/beta-3.md) to explore the data structure. For API errors, see [problem types](problems/index.md).
 
 The API contract may change during Private Beta. To confirm which release is available in UAT before testing, check the [development roadmap](roadmap.md).
 
@@ -84,7 +84,7 @@ Many Movement IDs can be linked to a single Delivery ID at delivery; a Delivery 
 
 ## 5. Testing your integration
 
-Use the [Beta-2 journey scenarios](journey-scenarios-beta-2.md) to test the workflows that apply to your customers in UAT. Start with a representative end-to-end scenario, then explore other relevant scenarios, including movements that are consolidated or split where applicable.
+Use the [Beta-3 journey scenarios](journey-scenarios-beta-3.md) to test the workflows that apply to your customers in UAT. Start with a representative end-to-end scenario, then explore other relevant scenarios, including movements that are consolidated or split where applicable.
 
 Check whether the data is available at the point it is needed, how identifiers link the events, and whether your software can handle the validation responses. Use representative test data to assess the workflow, not just whether individual API calls succeed.
 

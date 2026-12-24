@@ -26,9 +26,9 @@ If you've already integrated with the Receipt of Waste API, confirm your Phase 2
 
 ## What to test
 
-Start with the [integration guidance](software-provider-integration-guidance.md) then choose the [journey scenarios](journey-scenarios-beta-2.md) that best match your customers’ operations.
+Start with the [integration guidance](software-provider-integration-guidance.md) then choose the [journey scenarios](journey-scenarios-beta-3.md) that best match your customers’ operations.
 
-To understand the data required, use the [Beta-2 API specification](api/openapi-beta-2.md) and [schema explorer](schemas/beta-2.md).
+To understand the data required, use the [Beta-3 API specification](api/openapi-beta-3.md) and [schema explorer](schemas/beta-3.md).
 
 Assess whether your software can capture, map and submit the required data. Test the relevant workflows and identify any changes your software or customers may need to make.
 
